@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Browser dilarang memuat atau mengirim apa pun ke luar. Font dan gambar hanya dari folder ini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>Rumah seken Jakarta (draf)</title>
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  color-scheme:light;
+  --kertas:#FAF8F2; --putih:#FFFFFF; --tinta:#192E40; --redup:#47596A;
+  --biru:#154FA6; --biru-tua:#103A77; --garis:#D9D8D0; --tepi-isian:#687986;
+  --judul:Newsreader,Georgia,serif; --teks:Inter,system-ui,sans-serif;
+  --tepi:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 17px/26px var(--teks);overflow-wrap:break-word}
+h1,h2,p,ul,figure,fieldset,legend{margin:0;padding:0;border:0}
+h1,h2{font-family:var(--judul);font-weight:600;text-wrap:balance}
+h1{font-size:38px;line-height:41px;letter-spacing:-.02em}
+h2{font-size:28px;line-height:33px}
+p{max-width:55ch;text-wrap:pretty}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.ket{font-size:15px;line-height:22px;color:var(--redup)}
+
+.draf{padding:3px var(--tepi);font-size:13px;line-height:20px;text-align:center;color:var(--redup);border-bottom:1px solid var(--garis)}
+.draf b{font-weight:600;color:var(--tinta)}
+.wadah{max-width:1168px;margin:0 auto;padding:0 var(--tepi)}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.merek{font-weight:600;font-size:16px;line-height:24px}
+
+a,.tautan{color:var(--biru);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:active,.tautan:active{color:var(--biru-tua)}
+button,input,select,textarea{font:400 16px/24px var(--teks);color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.tautan,.kepala a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;line-height:24px}
+.tautan svg,.kepala svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.utama{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:10px;
+  background:var(--biru);color:var(--putih);font-weight:600;font-size:16px;line-height:24px;text-align:center;text-decoration:none}
+.utama:active{background:var(--biru-tua);color:var(--putih)}
+@media (hover:hover){.utama:hover{background:var(--biru-tua)}}
+
+/* pembuka */
+.jalur{padding-bottom:40px}
+.pembuka{padding-top:8px}
+h1+p{margin-top:12px}
+.pembuka .identitas{margin-top:6px;font-weight:600}
+.aksi{margin-top:16px;max-width:520px;scroll-margin-top:16px}
+.maket{margin-top:20px}
+.bingkai{position:relative;aspect-ratio:16/9;margin-top:6px;border-radius:6px;overflow:hidden;background:var(--garis)}
+.bingkai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 160ms linear}
+.bingkai img[aria-hidden=true]{opacity:0}
+.ganti{display:flex;gap:28px;margin-top:2px}
+.ganti button{min-height:48px;padding:10px 0 7px;border:0;border-bottom:3px solid transparent;background:none;color:var(--redup);font-weight:600}
+.ganti button[aria-pressed=true]{color:var(--tinta);border-bottom-color:var(--biru)}
+.biaya{min-height:22px;margin-top:8px}
+
+.bagian{margin-top:40px}
+.lanjut{padding-top:28px;border-top:1px solid var(--garis)}
+.lanjut p+*{margin-top:8px}
+
+details{border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+details+details{border-top:0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 5px 0;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(225deg);margin:5px 4px 0 0}
+details>.dalam{padding-bottom:20px}
+.dalam p+p{margin-top:12px}
+
+/* isian */
+.isian{max-width:520px}
+.isian>*+*{margin-top:18px}
+.petak label,.petak legend,.label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:6px}
+.petak input[type=text],.petak select,textarea{display:block;width:100%;min-height:52px;padding:13px 14px;background:var(--putih);border:1px solid var(--tepi-isian);border-radius:10px}
+.petak select{appearance:none;padding-right:44px;background:var(--putih) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23192E40' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+textarea{resize:vertical;min-height:176px}
+.petak input:focus-visible,.petak select:focus-visible,textarea:focus-visible{outline-offset:0}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiga label{position:relative;margin:0;cursor:pointer}
+.tiga input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tiga span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 4px;text-align:center;background:var(--putih);border:1px solid var(--tepi-isian);border-radius:10px;font-weight:400;font-size:16px;line-height:20px}
+.tiga input:checked+span{border-color:var(--biru);box-shadow:inset 0 0 0 1px var(--biru);color:var(--biru);font-weight:600}
+.tiga input:focus-visible+span{outline:3px solid var(--biru);outline-offset:3px}
+.isian details .petak+.petak{margin-top:18px}
+.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.dua+.petak{margin-top:18px}
+.dalam .ket{margin-top:10px}
+.periksa>.ket{margin-top:8px}
+.periksa .kabar{margin-top:10px;font-weight:600}
+.periksa .utama{margin-top:16px}
+.periksa .tautan{margin-top:6px}
+
+/* pemilik */
+#penjual .pembuka{max-width:640px}
+.komisi{margin-top:20px;padding:18px 0;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+.komisi+p{margin-top:18px}
+#penjual .akhir{max-width:640px}
+.akhir p{margin-bottom:20px}
+
+@media (max-width:360px){:root{--tepi:16px}}
+@media (min-width:600px){.tiga span{padding:6px 12px}}
+@media (min-width:960px){
+  :root{--tepi:24px}
+  body{font-size:18px;line-height:28px}
+  h1{font-size:60px;line-height:64px}
+  h2{font-size:38px;line-height:44px}
+  .kepala{min-height:72px}
+  .jalur{padding-bottom:72px}
+  #pembeli .pembuka{display:grid;grid-template-columns:5fr 6fr;column-gap:48px;align-items:center;padding-top:32px}
+  .maket{margin-top:0}
+  .aksi{margin-top:24px}
+  h1+p{margin-top:20px}
+  .bagian{margin-top:72px}
+  #pembeli .bawah{display:grid;grid-template-columns:5fr 6fr;column-gap:48px;align-items:start}
+  #pembeli .bawah>*{margin-top:0}
+  #pembeli .bawah .lanjut{padding-top:16px}
+  #penjual .pembuka{padding-top:32px}
+  .utama{max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){.bingkai img{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== PEMBELI ===== -->
+<div class="jalur wadah" id="pembeli">
+  <header class="kepala"><span class="merek">Rumah seken Jakarta</span><a href="#penjual">Jual rumah</a></header>
+  <main>
+    <section class="pembuka">
+      <div>
+        <h1 tabindex="-1">Ketemu iklan yang itu-itu lagi?</h1>
+        <p>Saya bantu cari rumah seken di Jakarta yang jarang diiklankan dan sesuai bujet Anda.</p>
+        <div class="aksi" data-alur="beli">
+          <button class="utama buka" type="button" aria-expanded="false" aria-controls="isian-beli">Titip pencarian</button>
+          <form class="isian" id="isian-beli" autocomplete="off" hidden>
+            <div class="petak"><label for="b-daerah">Daerah atau stasiun incaran</label><input type="text" id="b-daerah" maxlength="80"></div>
+            <div class="petak"><label for="b-bujet">Bujet maksimal (Rp)</label><input type="text" id="b-bujet" maxlength="40"></div>
+            <fieldset class="petak"><legend>Cara bayar</legend><div class="tiga">
+              <label><input type="radio" name="cara" value="Tunai"><span>Tunai</span></label>
+              <label><input type="radio" name="cara" value="KPR"><span>KPR</span></label>
+              <label><input type="radio" name="cara" value="Belum tahu"><span>Belum tahu</span></label>
+            </div></fieldset>
+            <button class="utama" type="submit">Periksa pesan</button>
+          </form>
+        </div>
+      </div>
+      <figure class="maket">
+        <figcaption class="ket" id="ket-maket">Ilustrasi, bukan rumah yang dijual.</figcaption>
+        <div class="bingkai">
+          <img id="g-awal" src="gambar/teras-awal.webp" width="1280" height="720" aria-hidden="false" alt="Ilustrasi rumah satu lantai beratap genteng tanah liat, dilihat dari jalan. Catnya kusam dan terasnya kosong.">
+          <img id="g-ide" src="gambar/ide-renovasi.webp" width="1280" height="720" aria-hidden="true" alt="Ilustrasi rumah yang sama dengan cat gading, bangku kayu, dua pot tanaman, dan lampu dinding di teras.">
+        </div>
+        <div class="ganti" role="group" aria-label="Tampilan teras">
+          <button type="button" data-g="awal" aria-pressed="true">Teras awal</button>
+          <button type="button" data-g="ide" aria-pressed="false">Ide renovasi</button>
+        </div>
+        <p class="ket biaya" role="status"></p>
+      </figure>
+    </section>
+
+    <div class="bagian bawah">
+      <section class="lanjut">
+        <p>Kalau ada yang cocok, saya hubungkan Anda dengan pemiliknya.</p>
+        <button class="tautan" id="titip-lagi" type="button">Titip pencarian</button>
+      </section>
+      <section class="bagian" id="rumah"><h2>Rumah yang sedang saya bantu tawarkan</h2><article style="margin:0 0 32px"><img src="rumah/jatiwaringin.jpg" alt="Jatiwaringin Asri, Pondok Gede" loading="lazy" style="width:100%;border-radius:8px;display:block"><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp3 M, nego</h3><p style="margin:0"><b>Jatiwaringin Asri, Pondok Gede</b><br>Hook 2 lantai · LT 356 m² · LB ±400 m² · 6 KT · 4 KM · SHM</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Jatiwaringin">Tanya rumah ini</a></p></article><article style="margin:0 0 32px"><img src="rumah/cisalak.jpg" alt="Cisalak Pasar, Cimanggis, Depok" loading="lazy" style="width:100%;border-radius:8px;display:block"><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp250 juta, nego</h3><p style="margin:0"><b>Cisalak Pasar, Cimanggis, Depok</b><br>LT ±52 m² · LB ±48 m² · 3 KT · 1 KM · SHM · akses motor</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Cisalak">Tanya rumah ini</a></p></article><article style="margin:0 0 32px"><p style="border:1px dashed var(--garis);border-radius:8px;padding:28px;text-align:center;color:var(--redup)">Foto menyusul</p><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp1,9 M</h3><p style="margin:0"><b>Renijaya Lama, Bojongsari, Depok</b><br>LT 282 m² · LB 260 m² · 4 KT · 3 KM · SHM</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Renijaya">Tanya rumah ini</a></p></article><p style="color:var(--redup)">Data menurut pemilik atau iklannya, mohon dicek ulang.</p></section>
+<section class="bagian">
+        <details><summary>Cara kerja dan komisi</summary><div class="dalam">
+          <p>Ini bukan katalog. Saya tidak memeriksa keabsahan surat.</p>
+          <p>Komisi saya 2,5% dari harga jual, hanya jika pembeli berasal dari saya dan Akta Jual Beli (AJB) sudah ditandatangani.</p>
+        </div></details>
+        <details><summary>Data Anda</summary><div class="dalam"><p class="naskah-data"></p></div></details>
+        <a class="tautan" style="margin-top:12px" href="kuis.html">Cek kesiapan beli, 15 soal</a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ===== PEMILIK ===== -->
+<div class="jalur wadah" id="penjual" hidden>
+  <header class="kepala"><span class="merek">Rumah seken Jakarta</span><a href="#pembeli">Cari rumah</a></header>
+  <main>
+    <section class="pembuka">
+      <h1 tabindex="-1">Saya bantu tawarkan rumah Anda.</h1>
+      <p>Harga tetap Anda yang tentukan.</p>
+      <p class="komisi">Komisi saya 2,5% dari harga jual, hanya jika pembeli berasal dari saya dan Akta Jual Beli (AJB) sudah ditandatangani.</p>
+      <p>Tanpa biaya di depan. Info dan foto hanya saya bagikan dengan izin Anda.</p>
+      <div class="aksi" data-alur="jual">
+        <button class="utama buka" type="button" aria-expanded="false" aria-controls="isian-jual">Isi info rumah</button>
+        <form class="isian" id="isian-jual" autocomplete="off" hidden>
+          <div class="petak"><label for="j-daerah">Kecamatan dan kota</label><input type="text" id="j-daerah" maxlength="80"></div>
+          <div class="petak"><label for="j-harga">Harga yang diminta (Rp)</label><input type="text" id="j-harga" maxlength="40"></div>
+          <details><summary>Detail tambahan</summary><div class="dalam">
+            <div class="dua">
+              <div class="petak"><label for="j-lt">Luas tanah (m²)</label><input type="text" id="j-lt" inputmode="decimal" maxlength="10"></div>
+              <div class="petak"><label for="j-lb">Luas bangunan (m²)</label><input type="text" id="j-lb" inputmode="decimal" maxlength="10"></div>
+            </div>
+            <!-- value = tulisan di pesan WhatsApp, sama dengan versi sebelumnya -->
+            <div class="petak"><label for="j-surat">Jenis surat</label><select id="j-surat">
+              <option value="">Pilih jenis surat</option>
+              <option value="SHM (hak milik)">Sertifikat Hak Milik (SHM)</option>
+              <option value="HGB (hak guna bangunan)">Hak Guna Bangunan (HGB)</option>
+              <option value="AJB">Akta Jual Beli (AJB)</option>
+              <option value="Girik atau surat lain">Girik atau surat lain</option>
+              <option value="Belum tahu">Belum tahu</option>
+            </select></div>
+            <p class="ket">Belum tahu? Boleh dikosongkan.</p>
+          </div></details>
+          <button class="utama" type="submit">Periksa pesan</button>
+        </form>
+      </div>
+    </section>
+    <section class="bagian akhir">
+      <p>Jangan kirim foto KTP atau sertifikat. Anda boleh berhenti kapan saja. Saya tidak menjamin rumah terjual.</p>
+      <details><summary>Data Anda</summary><div class="dalam"><p class="naskah-data"></p></div></details>
+    </section>
+  </main>
+</div>
+
+<!-- Langkah terakhir, dipasang di kedua alur. -->
+<template id="t-periksa">
+  <div class="isian periksa" hidden>
+    <label class="label">Periksa pesan</label>
+    <textarea rows="7" maxlength="1500" spellcheck="false"></textarea>
+    <p class="ket">Pesan baru terkirim saat Anda menekan kirim di WhatsApp.</p>
+    <button class="utama kirim" type="button">Salin dan buka WhatsApp</button>
+    <p class="kabar" role="status"></p>
+    <a class="utama manual" target="_blank" rel="noopener noreferrer" hidden>Buka WhatsApp</a>
+    <button class="tautan ubah" type="button">Ubah isian</button>
+  </div>
+</template>
+<noscript><p class="wadah" style="padding-bottom:32px"><b>Isian di halaman ini butuh JavaScript.</b> Nyalakan dulu di pengaturan browser, lalu muat ulang.</p></noscript>
+
+<script>
+"use strict";
+/* Format 62812xxxxxxx (tanpa + dan spasi). Kosong = tombol belum tersambung.
+   Nomor ini juga dipakai bot toko: jangan masukkan kata pemicunya (nama barang toko, "tanya/pesan") ke teks pesan. */
+const NOMOR_WA = "6282299684226";
+const DATA_ANDA = "Saya pakai data ini untuk membantu jual atau cari rumah. Pesan tersimpan di WhatsApp, Telegram dan server saya. Saya hanya meneruskan data dengan izin Anda. Minta hapus lewat WhatsApp kapan saja.";
+
+const el = id => document.getElementById(id);
+const isi = id => el(id).value.replace(/\s+/g, " ").trim();
+/* Angka polos diberi satuan; tulisan lain dibiarkan apa adanya. */
+const luas = id => isi(id).replace(/^[\d.,]+$/, "$& m²");
+const susun = (salam, baris) => [salam, ...baris.map(([k, v]) => `${k}: ${v || "(belum diisi)"}`)].join("\n");
+
+const PESAN = {
+  beli: () => susun("Halo, saya mau cari rumah seken.", [
+    ["Daerah", isi("b-daerah")], ["Bujet", isi("b-bujet")],
+    ["Tunai atau KPR", document.querySelector("[name=cara]:checked")?.value]]),
+  jual: () => susun("Halo, saya mau jual rumah.", [
+    ["Daerah", isi("j-daerah")], ["Luas tanah (LT)", luas("j-lt")], ["Luas bangunan (LB)", luas("j-lb")],
+    ["Harga", isi("j-harga")], ["Surat", el("j-surat").value]])
+};
+document.querySelectorAll(".naskah-data").forEach(p => { p.textContent = DATA_ANDA; });
+
+/* ---- satu alamat, dua jalur; isian tidak dihapus saat berpindah ---- */
+function bukaJalur(pindah) {
+  const jual = location.hash === "#penjual";
+  el("penjual").hidden = !jual;
+  el("pembeli").hidden = jual;
+  document.title = (jual ? "Jual rumah" : "Rumah seken Jakarta") + " (draf)";
+  scrollTo(0, 0);
+  if (pindah) el(jual ? "penjual" : "pembeli").querySelector("h1").focus({preventScroll: true});
+}
+addEventListener("hashchange", () => bukaJalur(true));
+bukaJalur(false);
+
+/* ---- tombol -> isian -> periksa pesan -> WhatsApp ---- */
+function salin(teks) {
+  const t = document.createElement("textarea");
+  t.value = teks;
+  t.readOnly = true;
+  t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.append(t);
+  t.select();
+  t.setSelectionRange(0, teks.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { /* ditangani jalur manual */ }
+  t.remove();
+  return ok;
+}
+function pasangAlur(kotak) {
+  const nama = kotak.dataset.alur, tombol = kotak.querySelector(".buka"), form = kotak.querySelector("form");
+  kotak.append(el("t-periksa").content.cloneNode(true));
+  const periksa = kotak.querySelector(".periksa"), teks = periksa.querySelector("textarea"), kabar = periksa.querySelector(".kabar");
+  const kirim = periksa.querySelector(".kirim"), manual = periksa.querySelector(".manual");
+  teks.id = "pesan-" + nama;
+  periksa.querySelector("label").htmlFor = teks.id;
+  manual.href = "https://wa.me/" + NOMOR_WA; // isian sengaja tidak ikut di alamat
+  const bersih = () => { kabar.textContent = ""; manual.hidden = true; kirim.hidden = false; };
+  function tampil(bagian, fokus) {
+    for (const b of [tombol, form, periksa]) b.hidden = b !== bagian;
+    tombol.setAttribute("aria-expanded", bagian !== tombol);
+    bersih();
+    fokus.focus({preventScroll: true});
+    kotak.scrollIntoView({block: "start"});
+  }
+  const bukaForm = () => tampil(form, form.querySelector("input"));
+  tombol.onclick = bukaForm;
+  form.onsubmit = e => { e.preventDefault(); teks.value = PESAN[nama](); tampil(periksa, teks); teks.setSelectionRange(0, 0); };
+  periksa.querySelector(".ubah").onclick = bukaForm;
+  teks.oninput = bersih;
+  kirim.onclick = () => {
+    if (!NOMOR_WA) { kabar.textContent = "Draf, belum tersambung. Tidak ada pesan yang dikirim."; return; }
+    if (salin(teks.value)) {
+      kabar.textContent = "Tempel, periksa, lalu kirim.";
+      window.open(manual.href, "_blank", "noopener,noreferrer");
+    } else {
+      kabar.textContent = "Salin pesan di atas secara manual.";
+      kirim.hidden = true;
+      manual.hidden = false;
+      teks.focus();
+      teks.select();
+    }
+  };
+  /* Dari tautan bawah: lanjutkan di langkah terakhir yang sedang terbuka. */
+  return () => periksa.hidden ? bukaForm() : tampil(periksa, teks);
+}
+const lanjutBeli = pasangAlur(document.querySelector("[data-alur=beli]"));
+pasangAlur(document.querySelector("[data-alur=jual]"));
+el("titip-lagi").onclick = lanjutBeli;
+
+/* ---- teras awal / ide renovasi ---- */
+document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+  const g = b.dataset.g;
+  document.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  for (const k of ["awal", "ide"]) el("g-" + k).setAttribute("aria-hidden", k !== g);
+  document.querySelector(".biaya").textContent = g === "ide" ? "Hitung juga biaya renovasinya." : "";
+});
+</script>
+</body>
+</html>

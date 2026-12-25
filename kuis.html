@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Browser dilarang memuat atau mengirim apa pun ke luar. Font dan gambar hanya dari folder ini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>Siap beli rumah seken? (draf)</title>
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
+/* Gaya sama dengan index.html */
+:root{
+  color-scheme:light;
+  --kertas:#FAF8F2; --putih:#FFFFFF; --tinta:#192E40; --redup:#47596A;
+  --biru:#154FA6; --biru-tua:#103A77; --garis:#D9D8D0; --tepi-isian:#687986;
+  --judul:Newsreader,Georgia,serif; --teks:Inter,system-ui,sans-serif;
+  --tepi:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 17px/26px var(--teks);overflow-wrap:break-word}
+b{font-weight:600}
+.draf{padding:3px var(--tepi);font-size:13px;line-height:20px;text-align:center;color:var(--redup);border-bottom:1px solid var(--garis)}
+.draf b{color:var(--tinta)}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;max-width:560px;margin:0 auto;padding:0 var(--tepi);font-weight:600;font-size:16px;line-height:24px}
+.kepala a{display:inline-flex;align-items:center;min-height:44px}
+main{max-width:560px;margin:0 auto;padding:8px var(--tepi) 40px}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2{font-family:var(--judul);font-weight:600;text-wrap:balance}
+h1{font-size:34px;line-height:38px;letter-spacing:-.02em}
+h2{font-size:28px;line-height:33px}
+h3{font-size:17px;line-height:26px;font-weight:600}
+h1:focus,h2:focus{outline:none}
+a{color:var(--biru);text-underline-offset:4px}
+p,li{text-wrap:pretty}
+.redup{color:var(--redup)}
+.kecil{font-size:15px;line-height:22px}
+
+button,select,input[type=text]{font:400 16px/24px var(--teks);color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+.utama{display:block;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:10px;
+  background:var(--biru);color:var(--putih);font-weight:600}
+.utama:hover,.utama:active{background:var(--biru-tua)}
+.utama:disabled{background:var(--garis);color:var(--redup);cursor:not-allowed}
+.polos{min-height:44px;padding:0;border:0;background:none;color:var(--biru);font-weight:600;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.polos:active{color:var(--biru-tua)}
+
+/* depan */
+.depan .sub{margin:12px 0 16px}
+.maket{margin:20px 0 0}
+.maket img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:6px;border-radius:6px;background:var(--garis)}
+.tiga{list-style:none;padding:0;margin:24px 0 0}
+.tiga li{padding:12px 0;border-top:1px solid var(--garis)}
+.tiga li:last-child{border-bottom:1px solid var(--garis)}
+.jujur{margin-top:40px}
+.jujur h2,.jujur h3{font:600 17px/26px var(--teks);margin-bottom:8px}
+.jujur ul{padding-left:20px}
+.jujur li+li{margin-top:8px}
+
+/* soal */
+.atas{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.maju{height:3px;background:var(--garis);margin:4px 0 28px}
+.maju i{display:block;height:100%;background:var(--biru)}
+.bantu{margin:12px 0 0;color:var(--redup)}
+.pilihan{display:grid;gap:10px;margin-top:24px}
+.pilih{min-height:56px;padding:14px 16px;text-align:left;background:var(--putih);border:1px solid var(--tepi-isian);
+  border-radius:10px;font-weight:600}
+.pilih:hover{border-color:var(--biru)}
+.pilih[aria-pressed=true]{border-color:var(--biru);box-shadow:inset 0 0 0 1px var(--biru);color:var(--biru)}
+.isian{display:grid;gap:18px;margin:24px 0}
+.isian label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:6px}
+.isian input,.isian select{width:100%;min-height:52px;padding:13px 14px;background-color:var(--putih);
+  border:1px solid var(--tepi-isian);border-radius:10px}
+.isian .kecil{margin-top:6px}
+
+/* hasil */
+.angka{font:600 76px/80px var(--judul);letter-spacing:-.02em}
+.angka small{font:400 17px/26px var(--teks);letter-spacing:0;color:var(--redup)}
+.status{margin-top:4px}
+.rinci{list-style:none;padding:0;margin:20px 0 0}
+.rinci li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--garis)}
+.rinci li:last-child{border-bottom:1px solid var(--garis)}
+.rinci b{margin-left:auto;white-space:nowrap}
+.bagian{margin-top:40px}
+.bagian>h2{margin-bottom:12px}
+.saran{padding:0;list-style:none}
+.saran li{padding:16px 0;border-top:1px solid var(--garis)}
+.saran li:last-child{border-bottom:1px solid var(--garis)}
+.saran p{margin-top:4px}
+.daftar{padding-left:22px}
+.daftar li+li{margin-top:8px}
+.wa{padding-top:24px;border-top:1px solid var(--garis)}
+.pesan{white-space:pre-wrap;margin:16px 0 12px;padding:13px 14px;background:var(--putih);border:1px solid var(--garis);border-radius:10px;font-size:16px;line-height:24px}
+.setuju{display:flex;gap:12px;align-items:flex-start;padding:8px 0 16px;cursor:pointer}
+.setuju input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--biru)}
+.kabar:not(:empty){margin-top:12px;font-weight:600}
+@media (max-width:360px){:root{--tepi:16px}}
+@media (min-width:960px){
+  body{font-size:18px;line-height:28px}
+  .kepala{min-height:72px}
+  h1{font-size:44px;line-height:48px}
+  h2{font-size:38px;line-height:44px}
+}
+</style>
+</head>
+<body>
+
+<header class="kepala"><span>Rumah seken Jakarta</span><a href="index.html">Cari rumah</a></header>
+<main id="layar"></main>
+<noscript><p style="padding:18px">Kuis ini butuh JavaScript. Nyalakan dulu di pengaturan browser, lalu muat ulang halaman.</p></noscript>
+
+<script>
+"use strict";
+/* Isi dengan format 62812xxxxxxx (tanpa + dan spasi). Kosong = tombol belum tersambung. */
+const NOMOR_WA = "6282299684226";
+
+const TOPIK = {
+  uang:     {nama: "Uang",          isi: "uang muka, cicilan, dan biaya di luar harga rumah"},
+  surat:    {nama: "Surat",         isi: "sertifikat, pajak, dan nama pemiliknya"},
+  rumahnya: {nama: "Kondisi rumah", isi: "banjir, perbaikan, dan pembanding"}
+};
+
+/* singkat = isi daftar persiapan; saran = bila dijawab "Belum"; lanjut = bila dijawab "Ya". */
+const SOAL = [
+  {topik: "uang", tanya: "Uang muka (DP) sudah terkumpul, terpisah dari dana darurat?",
+   bantu: "Dana darurat itu simpanan untuk sakit, kehilangan kerja, atau kebutuhan mendadak.",
+   singkat: "Kumpulkan DP di luar dana darurat",
+   saran: ["Pisahkan uang DP dari dana darurat", "Simpan di rekening berbeda. Kalau dana darurat ikut terpakai untuk DP, satu kejadian mendadak bisa bikin cicilan macet."],
+   lanjut: ["Jaga uang DP tetap utuh", "Jangan dipakai untuk hal lain, dan jangan ditransfer ke siapa pun sebelum surat rumahnya dicek."]},
+  {topik: "uang", tanya: "Sudah tahu cicilan paling besar yang sanggup kamu bayar tiap bulan?",
+   bantu: "Setelah dikurangi makan, transport, sekolah, dan utang lain.",
+   singkat: "Hitung batas cicilan per bulan",
+   saran: ["Hitung batas cicilanmu", "Catat pemasukan dan pengeluaran sebulan. Coba sisihkan uang sebesar calon cicilan selama beberapa bulan. Kalau terasa berat, turunkan bujet rumahnya."],
+   lanjut: ["Tanya bank soal kenaikan cicilan", "Bunga KPR (kredit rumah dari bank) bisa berubah setelah masa bunga tetap habis. Minta simulasi cicilan sesudahnya."]},
+  {topik: "uang", tanya: "Sudah cek riwayat kreditmu di SLIK OJK?",
+   bantu: "SLIK adalah catatan pinjamanmu, termasuk lancar atau pernah menunggak. Bank melihatnya saat kamu mengajukan KPR (kredit rumah).",
+   singkat: "Cek riwayat kredit di SLIK OJK",
+   saran: ["Cek SLIK sebelum mengajukan KPR", "Kamu bisa minta catatanmu sendiri lewat layanan iDebku milik OJK. Kalau ada tunggakan atau data yang salah, bereskan dulu."],
+   lanjut: ["Jaga catatan kredit tetap bersih", "Bayar cicilan dan paylater tepat waktu, dan tunda utang baru sampai urusan KPR selesai."]},
+  {topik: "uang", tanya: "Ada dana untuk pajak, notaris, dan biaya KPR?",
+   bantu: "Ini di luar harga rumah. Salah satunya BPHTB, pajak yang dibayar pembeli saat membeli tanah atau rumah.",
+   singkat: "Siapkan dana pajak, notaris, dan biaya KPR",
+   saran: ["Siapkan dana biaya di luar harga rumah", "Minta rincian tertulis ke notaris/PPAT (pejabat yang membuat akta jual beli) dan bank: BPHTB, balik nama, dan biaya KPR. Pisahkan uangnya dari DP."],
+   lanjut: ["Minta rincian biaya tertulis", "Cocokkan danamu dengan rincian dari notaris dan bank. Sepakati juga dengan penjual, siapa membayar apa."]},
+  {topik: "surat", tanya: "Tahu bedanya SHM dan HGB?",
+   bantu: "Dua-duanya jenis sertifikat yang sering ditemui saat mencari rumah.",
+   singkat: "Pahami beda SHM dan HGB",
+   saran: ["Kenali jenis sertifikatnya", "SHM (hak milik) tidak punya batas waktu. HGB (hak guna bangunan) ada masa berlakunya. Kalau rumahnya HGB, tanya kapan habis dan apa syarat serta biaya mengurusnya."],
+   lanjut: ["Lihat jenis dan masa berlaku sertifikat", "Kalau HGB, pastikan sisa waktunya dan tanyakan ke notaris soal perpanjangan atau pengubahan ke SHM."]},
+  {topik: "surat", tanya: "Tahu cara mengecek sertifikat ke BPN?",
+   bantu: "BPN adalah kantor pemerintah yang mencatat kepemilikan tanah.",
+   singkat: "Pelajari cara cek sertifikat ke BPN",
+   saran: ["Cek sertifikat sebelum bayar tanda jadi", "Tanyakan caranya ke kantor pertanahan (BPN) setempat, atau minta bantuan notaris/PPAT. Pastikan sertifikatnya asli, tidak diblokir, dan tidak sedang jadi jaminan utang."],
+   lanjut: ["Lakukan cek BPN untuk rumah incaranmu", "Tahu caranya sudah bagus. Pastikan benar-benar dicek sebelum uang apa pun berpindah."]},
+  {topik: "surat", tanya: "Selalu mencocokkan nama pemilik dan PBB sebelum bayar?",
+   bantu: "PBB adalah pajak tahunan atas tanah dan bangunan. Samakan KTP penjual, sertifikat, dan lembar PBB.",
+   singkat: "Cocokkan KTP, sertifikat, dan PBB",
+   saran: ["Cocokkan nama sebelum bayar apa pun", "Bandingkan KTP penjual, sertifikat, dan PBB. Kalau ada yang beda, misalnya rumah warisan, minta penjelasan dan bukti, lalu tanyakan ke notaris."],
+   lanjut: ["Minta bukti PBB sudah lunas", "Selain nama, cek juga tunggakan pajaknya supaya tidak jadi masalah saat balik nama."]},
+  {topik: "rumahnya", tanya: "Selalu bertanya soal banjir ke tetangga?",
+   bantu: "Bukan cuma ke penjual atau agennya.",
+   singkat: "Tanya soal banjir ke tetangga",
+   saran: ["Tanya tetangga soal banjir", "Temui beberapa tetangga atau ketua RT. Tanya kapan terakhir banjir, setinggi apa, dan berapa lama surutnya. Kalau bisa, datang juga saat hujan."],
+   lanjut: ["Datang di waktu berbeda", "Coba malam hari, jam sibuk, dan setelah hujan. Air, macet, dan bising sering baru terlihat saat itu."]},
+  {topik: "rumahnya", tanya: "Ada dana untuk perbaikan rumah?",
+   bantu: "Rumah seken bisa butuh perbaikan atap, listrik, pipa, atau dinding.",
+   singkat: "Siapkan dana perbaikan",
+   saran: ["Sisihkan dana perbaikan", "Ajak tukang yang kamu percaya melihat rumahnya sebelum sepakat harga. Masukkan taksiran biayanya ke bujet dari awal."],
+   lanjut: ["Minta taksiran tukang sebelum menawar", "Dengan taksiran tertulis, kamu tahu apakah dana perbaikanmu cukup untuk rumah itu."]},
+  {topik: "rumahnya", tanya: "Sudah membandingkan minimal 3 rumah?",
+   bantu: "Sebaiknya di area dan ukuran yang mirip.",
+   singkat: "Bandingkan minimal 3 rumah",
+   saran: ["Lihat minimal 3 rumah dulu", "Catat harga, luas, jenis sertifikat, dan kondisinya dalam satu tabel. Kamu jadi punya pegangan sebelum menawar."],
+   lanjut: ["Bandingkan total biayanya", "Jangan cuma harga jual. Tambahkan pajak, notaris, dan perbaikan untuk tiap rumah."]}
+];
+
+const SARING = [
+  {kunci: "tinggal", tanya: "Sekarang kamu tinggal di mana?",
+   opsi: [["ngontrak", "Ngontrak atau kos"], ["keluarga", "Ikut keluarga"], ["punya", "Rumah sendiri"]]},
+  {kunci: "target", tanya: "Dalam 90 hari ke depan, kamu mau apa?",
+   opsi: [["belajar", "Belajar dulu"], ["survei", "Mulai survei rumah"], ["beli", "Beli rumah"]]},
+  {kunci: "hambatan", tanya: "Apa yang paling mengganjal sekarang?", bantu: "Ini membantu memilih saran yang didahulukan.",
+   opsi: [["dp", "Uang muka (DP)"], ["kpr", "KPR (kredit rumah dari bank)"], ["lokasi", "Lokasi"], ["surat", "Surat-surat"]]},
+  {kunci: "bantuan", tanya: "Bantuan apa yang paling kamu mau?",
+   opsi: [["panduan", "Panduan untuk dibaca sendiri"], ["diskusi", "Teman diskusi"], ["dirujuk", "Dikenalkan ke penjual"]]},
+  {kunci: "rincian", tanya: "Cari di area mana, dan bujetnya berapa?", bantu: "Boleh dikosongkan."}
+];
+const BUJET = ["Di bawah Rp500 juta", "Rp500 juta sampai Rp1 miliar", "Rp1 miliar sampai Rp2 miliar", "Di atas Rp2 miliar", "Belum tahu"];
+const JUMLAH = SOAL.length + SARING.length;
+
+/* ---------- Logika (tanpa tampilan) ---------- */
+const HAMBATAN_KE_SOAL = {dp: [0], kpr: [1, 2, 3], lokasi: [7, 9], surat: [4, 5, 6]};
+
+function hitungSkor(ya) { return ya.filter(j => j === true).length * 10; }
+
+function tingkat(skor) { return skor >= 80 ? "siap" : skor >= 50 ? "hampir" : "belum"; }
+
+function perTopik(ya) {
+  const r = {};
+  SOAL.forEach((s, i) => {
+    r[s.topik] ??= {ya: 0, dari: 0};
+    r[s.topik].dari++;
+    if (ya[i]) r[s.topik].ya++;
+  });
+  return r;
+}
+
+/* Selalu 3 saran. Urutan: yang dijawab "Belum", lalu yang mengganjal, lalu topik terlemah, lalu urutan soal. */
+function pilihSaran(ya, hambatan) {
+  const t = perTopik(ya), ganjal = HAMBATAN_KE_SOAL[hambatan] || [];
+  const nilai = i => t[SOAL[i].topik].ya / t[SOAL[i].topik].dari;
+  return SOAL.map((_, i) => i).sort((a, b) =>
+    (ya[a] ? 1 : 0) - (ya[b] ? 1 : 0) ||
+    ganjal.includes(b) - ganjal.includes(a) ||
+    nilai(a) - nilai(b) || a - b
+  ).slice(0, 3);
+}
+
+function buatPesan(skor, area, bujet) {
+  const rapi = s => (s || "").replace(/\s+/g, " ").trim() || "belum diisi";
+  return `Halo, ini hasil kuis "Siap beli rumah seken?"\nSkor: ${skor} dari 100\nArea: ${rapi(area)}\nBujet: ${rapi(bujet)}`;
+}
+
+/* ---------- Tampilan ---------- */
+const layar = document.getElementById("layar");
+let jawab, langkah = 0, dibuka = 0; // langkah: 0 = depan, 1..15 = soal, 16 = hasil
+function kosongkan() { jawab = {ya: Array(SOAL.length).fill(null), area: "", bujet: "", catatan: ""}; }
+kosongkan();
+
+const aman = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+function kejujuran(judul) {
+  return `<section class="jujur kecil"><${judul}>Biar jelas dari awal</${judul}><ul>
+    <li>Kuis ini hanya alat bantu, bukan persetujuan bank.</li>
+    <li>Komisi saya 2,5% dari harga jual, hanya kalau pembelinya dari saya dan sudah AJB (akta jual beli). Tanpa biaya di depan, dan harga rumah tidak dinaikkan.</li>
+    <li>Hasilnya bukan keputusan KPR, dan kuis ini tidak memeriksa surat rumah mana pun.</li>
+    <li>Jawabanmu tidak dikirim atau disimpan, kecuali kamu sendiri mengirim skor, area, dan bujet lewat WhatsApp. Kalau halaman ditutup, jawabannya hilang.</li>
+  </ul></section>`;
+}
+
+function layarDepan() {
+  layar.innerHTML = `<div class="depan">
+    <h1 tabindex="-1">Siap beli rumah seken di Jakarta tanpa kandas di DP, KPR, atau surat?</h1>
+    <p class="sub">Jawab 15 pertanyaan, cek 3 hal. Gratis, dan hasilnya langsung keluar.</p>
+    <button class="utama" id="mulai">Mulai kuis</button>
+    <figure class="maket"><figcaption class="redup kecil">Ilustrasi, bukan rumah yang dijual.</figcaption>
+      <img src="gambar/teras-awal.webp" width="1280" height="720" alt="Ilustrasi rumah satu lantai beratap genteng tanah liat, dilihat dari jalan."></figure>
+    <ul class="tiga">${Object.entries(TOPIK).map(([k, t]) =>
+      `<li><b>${t.nama}:</b> ${t.isi}</li>`).join("")}</ul>
+    ${kejujuran("h2")}</div>`;
+  layar.querySelector("#mulai").onclick = () => pergi(1);
+}
+
+function layarSoal(n) {
+  const skor = n <= SOAL.length, s = skor ? SOAL[n - 1] : SARING[n - 1 - SOAL.length];
+  const opsi = skor ? [["ya", "Ya"], ["belum", "Belum"]] : s.opsi;
+  const kini = skor ? {true: "ya", false: "belum"}[jawab.ya[n - 1]] : jawab[s.kunci];
+  layar.innerHTML = `<div class="atas"><button class="polos" id="kembali">Kembali</button>
+      <span class="redup kecil">Soal ${n} dari ${JUMLAH}</span></div>
+    <div class="maju" aria-hidden="true"><i style="width:${n / JUMLAH * 100}%"></i></div>
+    <h2 tabindex="-1">${s.tanya}</h2>${s.bantu ? `<p class="bantu">${s.bantu}</p>` : ""}
+    ${opsi ? `<div class="pilihan">${opsi.map(([v, t]) =>
+        `<button class="pilih" data-nilai="${v}" aria-pressed="${v === kini}">${t}</button>`).join("")}</div>
+        ${skor ? '<p class="bantu kecil">Ragu? Pilih "Belum".</p>' : ""}`
+      : `<div class="isian">
+        <div><label for="area">Area</label><input type="text" id="area" maxlength="60" autocomplete="off" placeholder="Contoh: Jakarta Timur" value="${aman(jawab.area)}"></div>
+        <div><label for="bujet">Bujet</label><select id="bujet"><option value="">Pilih bujet</option>${BUJET.map(b =>
+          `<option${b === jawab.bujet ? " selected" : ""}>${b}</option>`).join("")}</select></div>
+        <div><label for="catatan">Hal lain yang penting buatmu</label><input type="text" id="catatan" maxlength="120" autocomplete="off" placeholder="Contoh: dekat sekolah" value="${aman(jawab.catatan)}">
+          <p class="redup kecil">Hanya muncul di hasilmu, tidak ikut ke pesan WhatsApp.</p></div>
+      </div><button class="utama" id="lihat">Lihat hasil</button>`}`;
+  layar.querySelector("#kembali").onclick = () => history.back();
+  layar.querySelectorAll(".pilih").forEach(b => b.onclick = () => {
+    if (Date.now() - dibuka < 300) return; // ketukan ganda jangan ikut menjawab soal berikutnya
+    if (skor) jawab.ya[n - 1] = b.dataset.nilai === "ya"; else jawab[s.kunci] = b.dataset.nilai;
+    pergi(n + 1);
+  });
+  if (!opsi) {
+    for (const k of ["area", "bujet", "catatan"]) layar.querySelector("#" + k).oninput = e => { jawab[k] = e.target.value; };
+    layar.querySelector("#lihat").onclick = () => pergi(n + 1);
+  }
+}
+
+const JUDUL = {siap: "Siap", hampir: "Hampir siap", belum: "Belum siap"};
+
+function ringkasan(tk, skor) {
+  if (skor === 100) return "Semua persiapan dasar sudah kamu pegang. Tinggal teliti di tiap rumah yang kamu incar.";
+  if (tk === "siap") return "Persiapanmu kuat. Bereskan yang masih bolong sebelum membayar apa pun.";
+  if (tk === "hampir") return "Dasarnya sudah ada, tapi masih ada yang bisa bikin batal di tengah jalan.";
+  return "Tidak apa-apa. Lebih baik tahu sekarang daripada setelah uang tanda jadi dibayar.";
+}
+
+function langkahLanjut(tk) {
+  const target = {
+    belajar: "Kamu mau belajar dulu. Mulai dari saran nomor 1, satu per satu, tanpa buru-buru.",
+    survei: "Kamu mau mulai survei. Lihat-lihat boleh kapan saja, asal belum membayar tanda jadi.",
+    beli: tk === "siap" ? "Kamu mau beli dalam 90 hari. Tetap minta notaris/PPAT mengecek surat sebelum membayar."
+      : "Kamu mau beli dalam 90 hari. Bereskan daftar ini dulu, dan mundurkan target kalau belum selesai."
+  }[jawab.target];
+  const tinggal = {
+    ngontrak: "Cek juga kapan kontrakanmu habis, supaya tidak terburu-buru memilih rumah.",
+    keluarga: "Selama tinggal dengan keluarga, coba sisihkan uang sebesar calon cicilan sebagai latihan.",
+    punya: "Kalau rumah sekarang masih dicicil, hitung kedua cicilan sekaligus."
+  }[jawab.tinggal];
+  return `<p>${target} ${tinggal}</p>`;
+}
+
+function layarHasil() {
+  const ya = jawab.ya, skor = hitungSkor(ya), tk = tingkat(skor), t = perTopik(ya);
+  const saran = pilihSaran(ya, jawab.hambatan);
+  const sisa = SOAL.map((_, i) => i).filter(i => !ya[i] && !saran.includes(i));
+  const siapDirujuk = tk === "siap" && jawab.target === "beli";
+  const pesan = buatPesan(skor, jawab.area, jawab.bujet);
+
+  layar.innerHTML = `
+    <div class="nilai"><p class="redup kecil">Skor kamu</p>
+      <p class="angka">${skor}<small> dari 100</small></p>
+      <h1 class="status" tabindex="-1">${JUDUL[tk]}</h1></div>
+    <p style="margin-top:12px">${ringkasan(tk, skor)}</p>
+    <ul class="rinci">${Object.entries(TOPIK).map(([k, v]) =>
+      `<li>${v.nama}<b>${t[k].ya} dari ${t[k].dari}</b></li>`).join("")}</ul>
+
+    <section class="bagian"><h2>${skor === 100 ? "3 hal yang perlu dijaga" : "3 saran untukmu"}</h2>
+      <ol class="saran">${saran.map((i, u) => { const [j, p] = ya[i] ? SOAL[i].lanjut : SOAL[i].saran;
+        return `<li><h3>${u + 1}. ${j}</h3><p>${p}</p></li>`; }).join("")}</ol></section>
+
+    ${sisa.length ? `<section class="bagian"><h2>Setelah itu, bereskan juga</h2>
+      <ul class="daftar">${sisa.map(i => `<li>${SOAL[i].singkat}</li>`).join("")}</ul></section>` : ""}
+
+    ${tk === "belum" ? `<section class="bagian"><h2>Panduan singkat, gratis</h2><ol class="daftar">
+      <li><b>Uang dulu.</b> Hitung batas cicilan, cek SLIK, lalu kumpulkan DP dan dana biaya di tempat terpisah.</li>
+      <li><b>Baru survei.</b> Lihat minimal 3 rumah, tanya tetangga soal banjir, dan ajak tukang untuk rumah yang kamu suka.</li>
+      <li><b>Cek surat.</b> Cocokkan nama pemilik, lalu cek sertifikat ke BPN atau lewat notaris/PPAT.</li>
+      <li><b>Terakhir, bayar.</b> Minta kesepakatan tertulis, termasuk nasib uangmu kalau KPR ditolak.</li></ol></section>` : ""}
+
+    <section class="bagian"><h2>Langkah berikutnya</h2>${langkahLanjut(tk)}
+      ${jawab.catatan.trim() ? `<p style="margin-top:8px"><b>Catatanmu:</b> ${aman(jawab.catatan.trim())}</p>` : ""}</section>
+
+    ${tk === "belum" ? "" : `<section class="bagian wa"><h3>${siapDirujuk ? "Mau dirujuk ke mitra?" : "Mau dibantu mitra? Tidak wajib"}</h3>
+      <p class="kecil" style="margin-top:6px">Mitra adalah pihak lain yang menjual atau membantu mencari rumah. Komisi saya 2,5% dari harga jual, hanya kalau pembelinya dari saya dan sudah AJB (akta jual beli). Tanpa biaya di depan, dan harga rumah tidak dinaikkan. Isi pesannya hanya ini:</p>
+      <p class="pesan">${aman(pesan)}</p>
+      <label class="setuju"><input type="checkbox" id="setuju" autocomplete="off"><span>Saya setuju isi pesan ini dan nomor WhatsApp saya boleh diteruskan ke mitra.</span></label>
+      <button class="utama" id="wa" disabled>${siapDirujuk ? "Saya setuju dirujuk, buka WhatsApp" : "Buka WhatsApp"}</button>
+      <p class="kabar" id="kabar" role="status"></p></section>`}
+
+    ${kejujuran("h3")}
+    <p style="margin-top:18px"><button class="polos" id="kembali">Kembali ke soal</button><br>
+      <button class="polos" id="ulang">Ulangi dari awal</button></p>`;
+
+  layar.querySelector("#kembali").onclick = () => history.back();
+  layar.querySelector("#ulang").onclick = () => { kosongkan(); pergi(0); };
+  const cek = layar.querySelector("#setuju"), wa = layar.querySelector("#wa");
+  if (!wa) return;
+  cek.onchange = () => { wa.disabled = !cek.checked; layar.querySelector("#kabar").textContent = ""; };
+  wa.onclick = () => {
+    if (!cek.checked) return;
+    if (!NOMOR_WA) { layar.querySelector("#kabar").textContent = "Draf, belum tersambung. Tidak ada pesan yang dikirim."; return; }
+    window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener");
+  };
+}
+
+/* Soal pertama yang belum dijawab; mencegah lompat ke hasil setelah halaman dimuat ulang. */
+function batasLangkah() {
+  const i = jawab.ya.indexOf(null);
+  if (i >= 0) return i + 1;
+  const j = SARING.findIndex(s => s.opsi && !jawab[s.kunci]);
+  return j >= 0 ? SOAL.length + j + 1 : JUMLAH + 1;
+}
+
+function tampil(n, fokus = true) {
+  langkah = Math.min(n, batasLangkah());
+  dibuka = Date.now();
+  if (langkah === 0) layarDepan(); else if (langkah <= JUMLAH) layarSoal(langkah); else layarHasil();
+  scrollTo(0, 0);
+  if (fokus) layar.querySelector("[tabindex='-1']").focus({preventScroll: true});
+}
+/* Tiap layar masuk riwayat browser, jadi tombol kembali di HP mundur satu soal. */
+function pergi(n) { history.pushState({n}, ""); tampil(n); }
+addEventListener("popstate", e => tampil(e.state?.n ?? 0));
+history.replaceState({n: 0}, "");
+tampil(0, false);
+</script>
+</body>
+</html>
