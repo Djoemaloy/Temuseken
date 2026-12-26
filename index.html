@@ -195,6 +195,10 @@ textarea{resize:vertical;min-height:176px}
   .utama{max-width:520px}
 }
 </style>
+<noscript><style>
+  #penjual:target{display:block!important}
+  body:has(#penjual:target) #pembeli, #penjual .aksi, #penjual .akhir details{display:none}
+</style></noscript>
 </head>
 <body>
 
@@ -216,7 +220,7 @@ textarea{resize:vertical;min-height:176px}
           <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan sebelum dan sesudah renovasi">
           <div class="garis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
         </div>
-        <figcaption class="ket">Geser, yuk. Bukan rumah yang dijual.</figcaption>
+        <figcaption class="ket">Geser untuk lihat ide renovasi. Ilustrasi, bukan rumah dijual.</figcaption>
       </figure>
       <div class="tombol">
         <a class="utama kedua" id="ke-rumah" href="#rumah">Lihat rumah dan cicilannya</a>
@@ -247,14 +251,14 @@ textarea{resize:vertical;min-height:176px}
         </div>
         <img src="rumah/cisalak.jpg" width="900" height="675" alt="Ruang dalam rumah Cisalak Pasar, dinding putih dan lantai keramik putih" loading="lazy">
         <div class="muatan">
-          <p class="ket">Tanah ±52 m² · Bangunan ±48 m²<br>3 kamar tidur · 1 kamar mandi · SHM</p>
-          <p class="catatan"><b>Aksesnya motor, KPR belum pasti.</b> Bank bisa minta DP lebih besar atau menolak. Cek ke bank dulu.</p>
+          <p class="ket">Tanah ±52 m² · Bangunan ±48 m²<br>3 kamar tidur · 1 kamar mandi<br>Sertifikat Hak Milik</p>
+          <p class="catatan"><b>Aksesnya motor, kredit rumah belum pasti.</b> Bank bisa minta uang muka lebih besar atau menolak. Cek ke bank dulu.</p>
           <dl class="angka">
             <div><dt>Cicilan</dt><dd data-n="cicilan">Rp2,27 juta/bln</dd></div>
             <div><dt>Uang di depan</dt><dd data-n="depan">Rp65,35 juta</dd></div>
             <div><dt>Penghasilan minimum</dt><dd data-n="gaji">Rp7,58 juta/bln</dd></div>
           </dl>
-          <p class="ket">Kalau KPR disetujui, belum termasuk renovasi. DP 20%, 15 tahun, bunga 11%. Perkiraan, bukan penawaran.</p>
+          <p class="ket">Kalau kredit rumah disetujui, belum termasuk renovasi. Asumsi: uang muka 20%, 15 tahun, bunga 11%. Perkiraan, bukan penawaran.</p>
           <noscript><p class="ket">Total kalau tunai, sebelum renovasi: Rp261,35 juta.</p></noscript>
           <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Cisalak" aria-label="Tanya via WhatsApp tentang rumah Cisalak">Tanya via WhatsApp</a>
         </div>
