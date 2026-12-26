@@ -115,7 +115,8 @@ textarea{resize:vertical;min-height:176px}
 .kedua{background:none;color:var(--hijau);box-shadow:inset 0 0 0 1.5px var(--hijau)}
 .kedua:active{color:var(--putih)}
 @media (hover:hover){.kedua:hover{color:var(--putih)}}
-#rumah{scroll-margin-top:12px}
+#rumah,#kontrakan{scroll-margin-top:12px}
+.ke-kuis{margin-top:16px}
 @media (max-width:599px){#rumah{margin-top:28px}#rumah .daftar{margin-top:12px}}
 .daftar{display:grid;gap:24px;margin-top:16px}
 .kartu{min-width:0;background:var(--putih);border:1px solid var(--garis);border-radius:18px;overflow:hidden}
@@ -153,8 +154,17 @@ textarea{resize:vertical;min-height:176px}
 .dalam ul{padding-left:20px}
 .dalam li+li{margin-top:8px}
 #rumah>details{margin-top:24px}
-/* kartu polos dari skrip penyisip tetap rapi */
-.daftar>article:not(.kartu){min-width:0;margin:0!important;padding:16px;background:var(--putih);border:1px solid var(--garis);border-radius:18px}
+/* kartu polos dari skrip penyisip (gaya di tag) disamakan dengan .kartu tanpa foto */
+.daftar>article:not(.kartu){display:flex;flex-direction:column;align-items:flex-start;min-width:0;margin:0!important;padding:14px 16px 16px;background:var(--putih);border:1px solid var(--garis);border-radius:18px}
+.daftar>article:not(.kartu)>h3{order:-1;margin:0!important;font:600 28px/32px var(--judul)}
+.daftar>article:not(.kartu)>p{font-size:15px;line-height:22px;color:var(--redup)}
+.daftar>article:not(.kartu)>p b{display:inline-block;margin:4px 0;font-size:17px;line-height:26px;font-weight:600;color:var(--tinta)}
+.daftar>article:not(.kartu)>p:first-child{order:1;margin-top:8px;padding:2px 10px!important;border:0!important;border-radius:99px!important;background:var(--muda);font-size:14px;line-height:20px}
+.daftar>article:not(.kartu)>p:last-child{order:2;width:100%;max-width:none;margin-top:16px!important}
+.daftar>article:not(.kartu)>p:last-child a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:10px;background:var(--hijau);color:var(--putih);font-weight:600;font-size:16px;line-height:24px;text-decoration:none}
+.daftar>article:not(.kartu)>p:last-child a:active{background:var(--hijau-tua)}
+@media (hover:hover){.daftar>article:not(.kartu)>p:last-child a:hover{background:var(--hijau-tua)}}
+.daftar>p{grid-column:1/-1}
 
 /* pemilik */
 #penjual .pembuka{max-width:640px}
@@ -196,6 +206,7 @@ textarea{resize:vertical;min-height:176px}
       <div class="sapa">
         <h1 tabindex="-1">Cari rumah, ketemunya iklan itu lagi itu lagi?</h1>
         <p>Saya bantu cari rumah seken di Jakarta dan sekitarnya yang jarang diiklankan.</p>
+        <a class="utama ke-kuis" href="kuis.html">Ngontrak dulu atau KPR? Cek gratis</a>
       </div>
       <figure class="maket">
         <div class="geser" id="geser">
@@ -208,7 +219,7 @@ textarea{resize:vertical;min-height:176px}
         <figcaption class="ket">Geser, yuk. Bukan rumah yang dijual.</figcaption>
       </figure>
       <div class="tombol">
-        <a class="utama" id="ke-rumah" href="#rumah">Lihat rumah dan cicilannya</a>
+        <a class="utama kedua" id="ke-rumah" href="#rumah">Lihat rumah dan cicilannya</a>
         <div class="aksi" data-alur="beli">
           <button class="utama kedua buka" type="button" aria-expanded="false" aria-controls="isian-beli">Titip pencarian</button>
           <form class="isian" id="isian-beli" autocomplete="off" hidden>
@@ -312,6 +323,35 @@ textarea{resize:vertical;min-height:176px}
       </ul></div></details>
     </section>
 
+    <section class="bagian" id="kontrakan">
+      <h2 tabindex="-1">Kontrakan</h2>
+      <div class="daftar">
+        <article class="kartu">
+          <div class="judul">
+            <h3>Rp15 juta per tahun</h3>
+            <p class="lokasi">Serang Baru, Kabupaten Bekasi</p>
+            <p class="label-foto">Tanpa foto</p>
+          </div>
+          <div class="muatan">
+            <p class="ket">Lantai 1: 3 kamar tidur · 2 kamar mandi<br>Lantai 2: 2 kamar tidur · 1 kamar mandi</p>
+            <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20kontrakan%20Serang%20Baru" aria-label="Tanya via WhatsApp tentang kontrakan Serang Baru">Tanya via WhatsApp</a>
+          </div>
+        </article>
+        <article class="kartu">
+          <div class="judul">
+            <h3>Rp650 ribu per bulan</h3>
+            <p class="lokasi">Cipondoh, Kota Tangerang</p>
+            <p class="label-foto">Tanpa foto</p>
+          </div>
+          <div class="muatan">
+            <p class="ket">Kontrakan petak, tanpa kamar terpisah</p>
+            <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20kontrakan%20Cipondoh" aria-label="Tanya via WhatsApp tentang kontrakan Cipondoh">Tanya via WhatsApp</a>
+          </div>
+        </article>
+      </div>
+      <p class="ket" style="margin-top:16px">Data menurut pemilik. Tanya dulu apakah masih kosong dan berapa depositnya. Lihat langsung sebelum transfer.</p>
+    </section>
+
     <section class="bagian bawah">
       <h2>Belum ada yang cocok?</h2>
       <p style="margin:8px 0 16px">Titip saja. Kalau ada yang pas, saya hubungkan dengan pemiliknya.</p>
@@ -321,7 +361,7 @@ textarea{resize:vertical;min-height:176px}
           <p>Komisi saya 2,5% dari harga jual, hanya jika pembeli berasal dari saya dan Akta Jual Beli (AJB) sudah ditandatangani.</p>
         </div></details>
         <details><summary>Data Anda</summary><div class="dalam"><p class="naskah-data"></p></div></details>
-        <a class="tautan" style="margin-top:12px" href="kuis.html">Cek kesiapan beli, 15 soal</a></div>
+        <a class="tautan" style="margin-top:12px" href="kuis.html">Ngontrak dulu atau KPR? Cek gratis</a></div>
     </section>
   </main>
 </div>
@@ -434,6 +474,12 @@ function bukaJalur(pindah) {
   el("penjual").hidden = !jual;
   el("pembeli").hidden = jual;
   document.title = (jual ? "Jual rumah" : "Rumah seken Jakarta") + " (draf)";
+  const bagian = ["#rumah", "#kontrakan"].includes(location.hash) && document.querySelector(location.hash);
+  if (bagian) { // dari hasil kuis
+    bagian.scrollIntoView({block: "start"});
+    bagian.querySelector("h2").focus({preventScroll: true});
+    return;
+  }
   scrollTo(0, 0);
   if (pindah) el(jual ? "penjual" : "pembeli").querySelector("h1").focus({preventScroll: true});
 }
