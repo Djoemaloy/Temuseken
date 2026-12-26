@@ -14,8 +14,8 @@
 @font-face{font-family:Inter;src:url(fonts/inter-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
   color-scheme:light;
-  --kertas:#FAF8F2; --putih:#FFFFFF; --tinta:#192E40; --redup:#47596A;
-  --biru:#154FA6; --biru-tua:#103A77; --garis:#D9D8D0; --tepi-isian:#687986;
+  --kertas:#FBF4E4; --putih:#FFFDF7; --tinta:#263A2E; --redup:#56604F;
+  --hijau:#1F6B45; --hijau-tua:#154D31; --muda:#E4EDD8; --garis:#E2D8C0; --tepi-isian:#7C8370;
   --judul:Newsreader,Georgia,serif; --teks:Inter,system-ui,sans-serif;
   --tepi:20px;
 }
@@ -24,30 +24,28 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--kertas);color:var(--tinta);font:400 17px/26px var(--teks);overflow-wrap:break-word}
 h1,h2,p,ul,figure,fieldset,legend{margin:0;padding:0;border:0}
 h1,h2{font-family:var(--judul);font-weight:600;text-wrap:balance}
-h1{font-size:38px;line-height:41px;letter-spacing:-.02em}
+h1{font-size:35px;line-height:38px;letter-spacing:-.02em}
 h2{font-size:28px;line-height:33px}
 p{max-width:55ch;text-wrap:pretty}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+:focus-visible{outline:3px solid var(--hijau);outline-offset:3px}
 h1:focus,h2:focus{outline:none}
 .ket{font-size:15px;line-height:22px;color:var(--redup)}
 
-.draf{padding:3px var(--tepi);font-size:13px;line-height:20px;text-align:center;color:var(--redup);border-bottom:1px solid var(--garis)}
-.draf b{font-weight:600;color:var(--tinta)}
 .wadah{max-width:1168px;margin:0 auto;padding:0 var(--tepi)}
 .kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
 .merek{font-weight:600;font-size:16px;line-height:24px}
 
-a,.tautan{color:var(--biru);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-a:active,.tautan:active{color:var(--biru-tua)}
+a,.tautan{color:var(--hijau);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:active,.tautan:active{color:var(--hijau-tua)}
 button,input,select,textarea{font:400 16px/24px var(--teks);color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 .tautan,.kepala a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;line-height:24px}
 .tautan svg,.kepala svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .utama{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:10px;
-  background:var(--biru);color:var(--putih);font-weight:600;font-size:16px;line-height:24px;text-align:center;text-decoration:none}
-.utama:active{background:var(--biru-tua);color:var(--putih)}
-@media (hover:hover){.utama:hover{background:var(--biru-tua)}}
+  background:var(--hijau);color:var(--putih);font-weight:600;font-size:16px;line-height:24px;text-align:center;text-decoration:none}
+.utama:active{background:var(--hijau-tua);color:var(--putih)}
+@media (hover:hover){.utama:hover{background:var(--hijau-tua)}}
 
 /* pembuka */
 .jalur{padding-bottom:40px}
@@ -55,18 +53,28 @@ button{cursor:pointer;touch-action:manipulation}
 h1+p{margin-top:12px}
 .pembuka .identitas{margin-top:6px;font-weight:600}
 .aksi{margin-top:16px;max-width:520px;scroll-margin-top:16px}
-.maket{margin-top:20px}
-.bingkai{position:relative;aspect-ratio:16/9;margin-top:6px;border-radius:6px;overflow:hidden;background:var(--garis)}
-.bingkai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 160ms linear}
-.bingkai img[aria-hidden=true]{opacity:0}
-.ganti{display:flex;gap:28px;margin-top:2px}
-.ganti button{min-height:48px;padding:10px 0 7px;border:0;border-bottom:3px solid transparent;background:none;color:var(--redup);font-weight:600}
-.ganti button[aria-pressed=true]{color:var(--tinta);border-bottom-color:var(--biru)}
-.biaya{min-height:22px;margin-top:8px}
+
+/* penggeser sebelum/sesudah: dua gambar bertumpuk, yang atas dipotong di --x */
+.geser{--x:50%;position:relative;aspect-ratio:5/4;border-radius:18px;overflow:hidden;background:var(--garis);
+  cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sisi{position:absolute;inset:0}
+.sisi img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%;pointer-events:none}
+.sebelum{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cap{position:absolute;bottom:12px;padding:4px 12px;border-radius:99px;background:var(--tinta);color:var(--putih);font-weight:600;font-size:14px;line-height:20px}
+.sebelum .cap{left:12px}
+.sesudah .cap{right:12px;background:var(--hijau)}
+.geser .tanda{z-index:1;top:12px;bottom:auto;left:12px;background:var(--putih);color:var(--tinta)}
+.garis{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--putih);pointer-events:none}
+.garis svg{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;padding:12px;border-radius:50%;background:var(--putih);
+  box-shadow:0 2px 8px #263a2e55;fill:none;stroke:var(--hijau);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.geser input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.geser input:focus-visible+.garis svg{outline:3px solid var(--hijau);outline-offset:3px}
+.maket{margin-top:18px}
+.maket figcaption{margin-top:8px}
 
 .bagian{margin-top:40px}
 .lanjut{padding-top:28px;border-top:1px solid var(--garis)}
-.lanjut p+*{margin-top:8px}
+.lanjut p+*,.lanjut h2+p{margin-top:8px}
 
 details{border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
 details+details{border-top:0}
@@ -82,15 +90,15 @@ details>.dalam{padding-bottom:20px}
 .isian>*+*{margin-top:18px}
 .petak label,.petak legend,.label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:6px}
 .petak input[type=text],.petak select,textarea{display:block;width:100%;min-height:52px;padding:13px 14px;background:var(--putih);border:1px solid var(--tepi-isian);border-radius:10px}
-.petak select{appearance:none;padding-right:44px;background:var(--putih) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23192E40' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.petak select{appearance:none;padding-right:44px;background:var(--putih) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23263A2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 textarea{resize:vertical;min-height:176px}
 .petak input:focus-visible,.petak select:focus-visible,textarea:focus-visible{outline-offset:0}
 .tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tiga label{position:relative;margin:0;cursor:pointer}
 .tiga input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .tiga span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 4px;text-align:center;background:var(--putih);border:1px solid var(--tepi-isian);border-radius:10px;font-weight:400;font-size:16px;line-height:20px}
-.tiga input:checked+span{border-color:var(--biru);box-shadow:inset 0 0 0 1px var(--biru);color:var(--biru);font-weight:600}
-.tiga input:focus-visible+span{outline:3px solid var(--biru);outline-offset:3px}
+.tiga input:checked+span{border-color:var(--hijau);box-shadow:inset 0 0 0 1px var(--hijau);color:var(--hijau);font-weight:600}
+.tiga input:focus-visible+span{outline:3px solid var(--hijau);outline-offset:3px}
 .isian details .petak+.petak{margin-top:18px}
 .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 .dua+.petak{margin-top:18px}
@@ -100,6 +108,54 @@ textarea{resize:vertical;min-height:176px}
 .periksa .utama{margin-top:16px}
 .periksa .tautan{margin-top:6px}
 
+/* kartu rumah dan kalkulator */
+.pembuka .aksi{margin-top:12px}
+.pembuka .utama{max-width:520px}
+.tombol{margin-top:16px}
+.kedua{background:none;color:var(--hijau);box-shadow:inset 0 0 0 1.5px var(--hijau)}
+.kedua:active{color:var(--putih)}
+@media (hover:hover){.kedua:hover{color:var(--putih)}}
+#rumah{scroll-margin-top:12px}
+@media (max-width:599px){#rumah{margin-top:28px}#rumah .daftar{margin-top:12px}}
+.daftar{display:grid;gap:24px;margin-top:16px}
+.kartu{min-width:0;background:var(--putih);border:1px solid var(--garis);border-radius:18px;overflow:hidden}
+.kartu>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.judul{padding:14px 16px 12px}
+.judul:not(:has(+img)){padding-bottom:0}
+.judul:not(:has(+img))+.muatan{padding-top:8px}
+.label-foto{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--muda);color:var(--redup);font-size:14px;line-height:20px}
+.muatan{padding:16px}
+.kartu h3{margin:0;font:600 28px/32px var(--judul);text-wrap:balance}
+.lokasi{margin-top:4px;font-weight:600}
+.angka{margin:14px 0 0;border-top:1px solid var(--garis)}
+.angka div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--garis)}
+.angka dt{font-size:15px;line-height:22px;color:var(--redup)}
+.angka dd{margin:0;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.angka+.ket,.catatan+.ket{margin-top:8px}
+.catatan{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--muda);font-size:15px;line-height:22px}
+.renov{margin-top:16px}
+.renov summary{color:var(--hijau)}
+.renov summary::after{border-color:var(--hijau)}
+.angka+.ket{margin-top:10px}
+.hitung legend{font-weight:600;margin-bottom:8px}
+.hitung .contoh{margin-top:8px}
+.luas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.luas label{font-weight:600;font-size:15px;line-height:20px}
+.luas small{display:block;font-weight:400;font-size:14px;color:var(--redup)}
+.setel{display:flex;flex:none}
+.setel button,.setel input{height:48px;border:1px solid var(--tepi-isian);background:var(--putih);text-align:center;padding:0}
+.setel button{width:44px;font-size:22px;color:var(--hijau)}
+.setel button:first-child{border-radius:10px 0 0 10px}
+.setel button:last-child{border-radius:0 10px 10px 0}
+.setel input{width:60px;border-width:1px 0;border-radius:0;font-weight:600}
+.setel :focus-visible{position:relative;outline-offset:0}
+.kartu .kirim-wa{margin-top:16px}
+.dalam ul{padding-left:20px}
+.dalam li+li{margin-top:8px}
+#rumah>details{margin-top:24px}
+/* kartu polos dari skrip penyisip tetap rapi */
+.daftar>article:not(.kartu){min-width:0;margin:0!important;padding:16px;background:var(--putih);border:1px solid var(--garis);border-radius:18px}
+
 /* pemilik */
 #penjual .pembuka{max-width:640px}
 .komisi{margin-top:20px;padding:18px 0;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
@@ -108,26 +164,26 @@ textarea{resize:vertical;min-height:176px}
 .akhir p{margin-bottom:20px}
 
 @media (max-width:360px){:root{--tepi:16px}}
-@media (min-width:600px){.tiga span{padding:6px 12px}}
+@media (min-width:600px){.isian .tiga span{padding:6px 12px}}
+@media (min-width:720px){.daftar{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media (min-width:960px){
   :root{--tepi:24px}
   body{font-size:18px;line-height:28px}
-  h1{font-size:60px;line-height:64px}
+  h1{font-size:54px;line-height:58px}
   h2{font-size:38px;line-height:44px}
   .kepala{min-height:72px}
   .jalur{padding-bottom:72px}
-  #pembeli .pembuka{display:grid;grid-template-columns:5fr 6fr;column-gap:48px;align-items:center;padding-top:32px}
-  .maket{margin-top:0}
+  #pembeli .pembuka{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto 1fr;column-gap:48px;padding-top:32px}
+  #pembeli .sapa{grid-area:2/1}
+  #pembeli .tombol{grid-area:3/1}
+  #pembeli .maket{grid-area:1/2/5/3;margin-top:0}
   .aksi{margin-top:24px}
   h1+p{margin-top:20px}
   .bagian{margin-top:72px}
-  #pembeli .bawah{display:grid;grid-template-columns:5fr 6fr;column-gap:48px;align-items:start}
-  #pembeli .bawah>*{margin-top:0}
-  #pembeli .bawah .lanjut{padding-top:16px}
+  .bawah{max-width:640px}
   #penjual .pembuka{padding-top:32px}
   .utama{max-width:520px}
 }
-@media (prefers-reduced-motion:reduce){.bingkai img{transition:none}}
 </style>
 </head>
 <body>
@@ -137,11 +193,24 @@ textarea{resize:vertical;min-height:176px}
   <header class="kepala"><span class="merek">Rumah seken Jakarta</span><a href="#penjual">Jual rumah</a></header>
   <main>
     <section class="pembuka">
-      <div>
-        <h1 tabindex="-1">Ketemu iklan yang itu-itu lagi?</h1>
-        <p>Saya bantu cari rumah seken di Jakarta yang jarang diiklankan dan sesuai bujet Anda.</p>
+      <div class="sapa">
+        <h1 tabindex="-1">Cari rumah, ketemunya iklan itu lagi itu lagi?</h1>
+        <p>Saya bantu cari rumah seken di Jakarta dan sekitarnya yang jarang diiklankan.</p>
+      </div>
+      <figure class="maket">
+        <div class="geser" id="geser">
+          <div class="sisi sesudah"><img src="gambar/ide-renovasi.webp" width="1280" height="720" draggable="false" alt="Ilustrasi sesudah: cat gading, bangku kayu, dua pot tanaman, dan lampu dinding di teras."><span class="cap">Sesudah</span></div>
+          <div class="sisi sebelum"><img src="gambar/teras-awal.webp" width="1280" height="720" draggable="false" alt="Ilustrasi sebelum: rumah yang sama dengan cat kusam dan teras kosong."><span class="cap">Sebelum</span></div>
+          <span class="cap tanda">Ilustrasi</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan sebelum dan sesudah renovasi">
+          <div class="garis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        </div>
+        <figcaption class="ket">Geser, yuk. Bukan rumah yang dijual.</figcaption>
+      </figure>
+      <div class="tombol">
+        <a class="utama" id="ke-rumah" href="#rumah">Lihat rumah dan cicilannya</a>
         <div class="aksi" data-alur="beli">
-          <button class="utama buka" type="button" aria-expanded="false" aria-controls="isian-beli">Titip pencarian</button>
+          <button class="utama kedua buka" type="button" aria-expanded="false" aria-controls="isian-beli">Titip pencarian</button>
           <form class="isian" id="isian-beli" autocomplete="off" hidden>
             <div class="petak"><label for="b-daerah">Daerah atau stasiun incaran</label><input type="text" id="b-daerah" maxlength="80"></div>
             <div class="petak"><label for="b-bujet">Bujet maksimal (Rp)</label><input type="text" id="b-bujet" maxlength="40"></div>
@@ -154,35 +223,106 @@ textarea{resize:vertical;min-height:176px}
           </form>
         </div>
       </div>
-      <figure class="maket">
-        <figcaption class="ket" id="ket-maket">Ilustrasi, bukan rumah yang dijual.</figcaption>
-        <div class="bingkai">
-          <img id="g-awal" src="gambar/teras-awal.webp" width="1280" height="720" aria-hidden="false" alt="Ilustrasi rumah satu lantai beratap genteng tanah liat, dilihat dari jalan. Catnya kusam dan terasnya kosong.">
-          <img id="g-ide" src="gambar/ide-renovasi.webp" width="1280" height="720" aria-hidden="true" alt="Ilustrasi rumah yang sama dengan cat gading, bangku kayu, dua pot tanaman, dan lampu dinding di teras.">
-        </div>
-        <div class="ganti" role="group" aria-label="Tampilan teras">
-          <button type="button" data-g="awal" aria-pressed="true">Teras awal</button>
-          <button type="button" data-g="ide" aria-pressed="false">Ide renovasi</button>
-        </div>
-        <p class="ket biaya" role="status"></p>
-      </figure>
     </section>
 
-    <div class="bagian bawah">
-      <section class="lanjut">
-        <p>Kalau ada yang cocok, saya hubungkan Anda dengan pemiliknya.</p>
-        <button class="tautan" id="titip-lagi" type="button">Titip pencarian</button>
-      </section>
-      <section class="bagian" id="rumah"><h2>Rumah yang sedang saya bantu tawarkan</h2><article style="margin:0 0 32px"><img src="rumah/jatiwaringin.jpg" alt="Jatiwaringin Asri, Pondok Gede" loading="lazy" style="width:100%;border-radius:8px;display:block"><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp3 M, nego</h3><p style="margin:0"><b>Jatiwaringin Asri, Pondok Gede</b><br>Hook 2 lantai · LT 356 m² · LB ±400 m² · 6 KT · 4 KM · SHM</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Jatiwaringin">Tanya rumah ini</a></p></article><article style="margin:0 0 32px"><img src="rumah/cisalak.jpg" alt="Cisalak Pasar, Cimanggis, Depok" loading="lazy" style="width:100%;border-radius:8px;display:block"><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp250 juta, nego</h3><p style="margin:0"><b>Cisalak Pasar, Cimanggis, Depok</b><br>LT ±52 m² · LB ±48 m² · 3 KT · 1 KM · SHM · akses motor</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Cisalak">Tanya rumah ini</a></p></article><article style="margin:0 0 32px"><p style="border:1px dashed var(--garis);border-radius:8px;padding:28px;text-align:center;color:var(--redup)">Foto menyusul</p><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp1,9 M</h3><p style="margin:0"><b>Renijaya Lama, Bojongsari, Depok</b><br>LT 282 m² · LB 260 m² · 4 KT · 3 KM · SHM</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Renijaya">Tanya rumah ini</a></p></article><article style="margin:0 0 32px"><p style="border:1px dashed var(--garis);border-radius:8px;padding:28px;text-align:center;color:var(--redup)">Foto menyusul</p><h3 style="margin:12px 0 4px;font-family:var(--judul)">Rp1,1 M, nego</h3><p style="margin:0"><b>Kunciran, Pinang, Tangerang</b><br>Rincian menyusul</p><p style="margin:8px 0 0"><a href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Kunciran">Tanya rumah ini</a></p></article><p style="color:var(--redup)">Data menurut pemilik atau iklannya, mohon dicek ulang.</p></section>
-<section class="bagian">
-        <details><summary>Cara kerja dan komisi</summary><div class="dalam">
+    <section class="bagian" id="rumah">
+      <h2 tabindex="-1">Pilihan rumah</h2>
+      <div class="daftar">
+      <article class="kartu" data-rumah="cisalak" data-harga="250" data-lb="48" data-luas="12" data-langkah="1" data-ppat="1" data-admin="0.5" data-tarif-ringan="1.8 2.8" data-tarif-sedang="3 4.5"
+          data-ringan="cat kamar, tambal plafon, ganti keramik rusak." data-sedang="benahi dapur dan kamar mandi, ganti pipa dan titik listrik.">
+        <div class="judul">
+          <h3>Rp250 juta, nego</h3>
+          <p class="lokasi">Cisalak Pasar, Cimanggis, Depok</p>
+        </div>
+        <img src="rumah/cisalak.jpg" width="900" height="675" alt="Ruang dalam rumah Cisalak Pasar, dinding putih dan lantai keramik putih" loading="lazy">
+        <div class="muatan">
+          <p class="ket">Tanah ±52 m² · Bangunan ±48 m²<br>3 kamar tidur · 1 kamar mandi · SHM</p>
+          <p class="catatan"><b>Aksesnya motor, KPR belum pasti.</b> Bank bisa minta DP lebih besar atau menolak. Cek ke bank dulu.</p>
+          <dl class="angka">
+            <div><dt>Cicilan</dt><dd data-n="cicilan">Rp2,27 juta/bln</dd></div>
+            <div><dt>Uang di depan</dt><dd data-n="depan">Rp65,35 juta</dd></div>
+            <div><dt>Penghasilan minimum</dt><dd data-n="gaji">Rp7,58 juta/bln</dd></div>
+          </dl>
+          <p class="ket">Kalau KPR disetujui, belum termasuk renovasi. DP 20%, 15 tahun, bunga 11%. Perkiraan, bukan penawaran.</p>
+          <noscript><p class="ket">Total kalau tunai, sebelum renovasi: Rp261,35 juta.</p></noscript>
+          <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Cisalak" aria-label="Tanya via WhatsApp tentang rumah Cisalak">Tanya via WhatsApp</a>
+        </div>
+      </article>
+      <article class="kartu" data-rumah="jatiwaringin" data-harga="3000" data-lb="400" data-luas="100" data-langkah="5" data-ppat="0.25" data-admin="0" data-tarif-ringan="1.8 2.8" data-tarif-sedang="3 4.2"
+          data-ringan="cat ruang keluarga dan kamar, benahi plafon dan titik lampu." data-sedang="rombak dapur dan kamar mandi.">
+        <div class="judul">
+          <h3>Rp3 miliar, nego</h3>
+          <p class="lokasi">Jatiwaringin Asri, Pondok Gede</p>
+        </div>
+        <img src="rumah/jatiwaringin.jpg" width="900" height="675" alt="Rumah dua lantai bercat krem dengan pagar besi di Jatiwaringin Asri" loading="lazy">
+        <div class="muatan">
+          <p class="ket">Rumah sudut, 2 lantai<br>Tanah 356 m² · Bangunan ±400 m²<br>6 kamar tidur · 4 kamar mandi · SHM</p>
+          
+          <dl class="angka">
+            <div><dt>Cicilan</dt><dd data-n="cicilan">Rp27,28 juta/bln</dd></div>
+            <div><dt>Uang di depan</dt><dd data-n="depan">Rp784,5 juta</dd></div>
+            <div><dt>Penghasilan minimum</dt><dd data-n="gaji">Rp90,93 juta/bln</dd></div>
+          </dl>
+          <p class="ket">Kalau KPR, belum termasuk renovasi. DP 20%, 15 tahun, bunga 11%. Perkiraan, bukan penawaran.</p>
+          <noscript><p class="ket">Total kalau tunai, sebelum renovasi: Rp3,16 miliar.</p></noscript>
+          <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Jatiwaringin" aria-label="Tanya via WhatsApp tentang rumah Jatiwaringin">Tanya via WhatsApp</a>
+        </div>
+      </article>
+      <article class="kartu" data-rumah="renijaya" data-harga="1900" data-lb="260" data-luas="65" data-langkah="5" data-ppat="0.5" data-admin="0" data-tarif-ringan="1.8 2.8" data-tarif-sedang="3 4.5"
+          data-ringan="cat ruang bersama, perbaiki plafon dan keramik." data-sedang="tata ulang dapur dan ruang makan, pindah sekat, pipa dan listrik.">
+        <div class="judul">
+          <h3>Rp1,9 miliar</h3>
+          <p class="lokasi">Renijaya Lama, Bojongsari, Depok</p>
+          <p class="label-foto">Foto menyusul</p>
+        </div>
+        <div class="muatan">
+          <p class="ket">Tanah 282 m² · Bangunan 260 m²<br>4 kamar tidur · 3 kamar mandi · SHM</p>
+          
+          <dl class="angka">
+            <div><dt>Cicilan</dt><dd data-n="cicilan">Rp17,28 juta/bln</dd></div>
+            <div><dt>Uang di depan</dt><dd data-n="depan">Rp500,72 juta</dd></div>
+            <div><dt>Penghasilan minimum</dt><dd data-n="gaji">Rp57,59 juta/bln</dd></div>
+          </dl>
+          <p class="ket">Kalau KPR, belum termasuk renovasi. DP 20%, 15 tahun, bunga 11%. Perkiraan, bukan penawaran.</p>
+          <noscript><p class="ket">Total kalau tunai, sebelum renovasi: Rp2 miliar.</p></noscript>
+          <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Renijaya" aria-label="Tanya via WhatsApp tentang rumah Renijaya">Tanya via WhatsApp</a>
+        </div>
+      </article>
+      <article class="kartu">
+        <div class="judul">
+          <h3>Rp1,1 miliar, nego</h3>
+          <p class="lokasi">Kunciran, Pinang, Tangerang</p>
+          <p class="label-foto">Foto menyusul</p>
+        </div>
+        <div class="muatan">
+          <p class="ket">Rincian menyusul</p>
+          <a class="utama kirim-wa" href="https://wa.me/6282299684226?text=Halo,%20saya%20tertarik%20rumah%20Kunciran" aria-label="Tanya via WhatsApp tentang rumah Kunciran">Tanya via WhatsApp</a>
+        </div>
+      </article>
+      <p style="color:var(--redup)">Data menurut pemilik atau iklannya, mohon dicek ulang.</p>
+      </div>
+      <details><summary>Dari mana angkanya?</summary><div class="dalam"><ul>
+        <li><b>Harga:</b> pakai harga iklan, belum dinego.</li>
+        <li><b>Uang di depan:</b> DP 20%, pajak pembeli (BPHTB), jasa PPAT, balik nama, cek sertifikat, dan biaya bank. Renovasi dianggap dibayar tunai.</li>
+        <li><b>Total kalau tunai:</b> harga, biaya beli, dan renovasi. Tanpa bunga dan biaya bank.</li>
+        <li><b>Cicilan:</b> bunga 11% dianggap tetap selama 15 tahun. Bunga dari bank bisa berbeda dan berubah.</li>
+        <li><b>Penghasilan minimum:</b> cicilan paling banyak 30% penghasilan, tanpa utang lain. Bukan jaminan KPR disetujui.</li>
+        <li><b>Renovasi per m²:</b> Ringan Rp1,8–2,8 juta. Sedang Rp3–4,2 juta di Jatiwaringin, Rp3–4,5 juta di Depok. Acuannya tarif jasa renovasi 2026, bukan hasil survei rumah ini. Luas awal di kalkulator hanya contoh.</li>
+        <li><b>Belum termasuk:</b> asuransi, pengikatan agunan, perabot, perkuatan struktur, dan biaya tak terduga. Di gang sempit, ongkos angkut bahan bisa bertambah.</li>
+      </ul></div></details>
+    </section>
+
+    <section class="bagian bawah">
+      <h2>Belum ada yang cocok?</h2>
+      <p style="margin:8px 0 16px">Titip saja. Kalau ada yang pas, saya hubungkan dengan pemiliknya.</p>
+      <button class="utama" id="titip-lagi" type="button">Titip pencarian</button>
+      <div style="margin-top:28px"><details><summary>Cara kerja dan komisi</summary><div class="dalam">
           <p>Ini bukan katalog. Saya tidak memeriksa keabsahan surat.</p>
           <p>Komisi saya 2,5% dari harga jual, hanya jika pembeli berasal dari saya dan Akta Jual Beli (AJB) sudah ditandatangani.</p>
         </div></details>
         <details><summary>Data Anda</summary><div class="dalam"><p class="naskah-data"></p></div></details>
-        <a class="tautan" style="margin-top:12px" href="kuis.html">Cek kesiapan beli, 15 soal</a>
-      </section>
-    </div>
+        <a class="tautan" style="margin-top:12px" href="kuis.html">Cek kesiapan beli, 15 soal</a></div>
+    </section>
   </main>
 </div>
 
@@ -226,6 +366,30 @@ textarea{resize:vertical;min-height:176px}
     </section>
   </main>
 </div>
+
+<!-- Kalkulator renovasi, dipasang di tiap kartu rumah. -->
+<template id="t-hitung">
+  <details class="renov"><summary>Hitung biaya renovasi</summary><div class="dalam hitung">
+    <fieldset><legend>Mau dibenahi seberapa?</legend><div class="tiga">
+      <label><input type="radio" value="tanpa" checked><span>Tanpa</span></label>
+      <label><input type="radio" value="ringan"><span>Ringan</span></label>
+      <label><input type="radio" value="sedang"><span>Sedang</span></label>
+    </div></fieldset>
+    <div class="rinci" hidden>
+      <p class="ket contoh"></p>
+      <div class="luas">
+        <label>Luas yang dikerjakan<small></small></label>
+        <div class="setel"><button type="button" data-geser="-1" aria-label="Kurangi luas">−</button><input type="text" inputmode="numeric" maxlength="3" autocomplete="off"><button type="button" data-geser="1" aria-label="Tambah luas">+</button></div>
+      </div>
+    </div>
+    <dl class="angka" aria-live="polite">
+      <div><dt>Biaya renovasi</dt><dd data-n="renovasi"></dd></div>
+      <div><dt>Total kalau tunai</dt><dd data-n="total"></dd></div>
+      <div><dt>Uang di depan kalau KPR</dt><dd data-n="depan-renovasi"></dd></div>
+    </dl>
+    <p class="ket">Perkiraan, bukan penawaran. Cicilan rumah tetap.</p>
+  </div></details>
+</template>
 
 <!-- Langkah terakhir, dipasang di kedua alur. -->
 <template id="t-periksa">
@@ -331,13 +495,96 @@ const lanjutBeli = pasangAlur(document.querySelector("[data-alur=beli]"));
 pasangAlur(document.querySelector("[data-alur=jual]"));
 el("titip-lagi").onclick = lanjutBeli;
 
-/* ---- teras awal / ide renovasi ---- */
-document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
-  const g = b.dataset.g;
-  document.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  for (const k of ["awal", "ide"]) el("g-" + k).setAttribute("aria-hidden", k !== g);
-  document.querySelector(".biaya").textContent = g === "ide" ? "Hitung juga biaya renovasinya." : "";
+/* ---- hitungan rumah; semua angka dalam Rp juta, asumsi tertulis di "Dari mana angkanya?" ---- */
+const DP = 0.2, BUNGA = 0.11 / 12, BULAN = 180, PORSI = 0.3;
+function hitung({harga, ppat, admin, tarif = [0, 0], luas = 0}) {
+  const pinjam = harga * (1 - DP);
+  const beli = 0.05 * (harga - 80) + harga * ppat / 100 + harga * 0.001 + 0.05 + 0.05; // BPHTB, PPAT, balik nama, cek sertifikat
+  const bank = pinjam * 0.01 + (admin || pinjam * 0.001) + 1.5;                         // provisi, admin, appraisal
+  const cicilan = pinjam * BUNGA / (1 - (1 + BUNGA) ** -BULAN);
+  const depan = harga * DP + beli + bank, renovasi = tarif.map(t => t * luas);
+  return {beli, bank, cicilan, gaji: cicilan / PORSI, depan, renovasi,
+    total: renovasi.map(r => harga + beli + r), depanRenovasi: renovasi.map(r => depan + r)};
+}
+/* 784.5 -> "Rp784,5 juta"; [3336.6, 3436.6] -> "Rp3,34–3,44 miliar" */
+function rupiah(nilai) {
+  const bagian = [].concat(nilai).map(n => {
+    n = Math.round(n * 100 + 1e-6) / 100;
+    return n >= 1000 ? [(n / 1000).toLocaleString("id-ID", {maximumFractionDigits: 2}), "miliar"]
+      : [n.toLocaleString("id-ID", {maximumFractionDigits: 2}), n ? "juta" : ""];
+  });
+  const [a, b = a] = bagian;
+  if (a.join() === b.join()) return ("Rp" + a.join(" ")).trim();
+  return "Rp" + (a[1] === b[1] ? a[0] : a.join(" ")) + "–" + b.join(" ");
+}
+document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
+  const d = kartu.dataset, maks = +d.lb, dasar = {harga: +d.harga, ppat: +d.ppat, admin: +d.admin};
+  kartu.querySelector(".kirim-wa").before(el("t-hitung").content.cloneNode(true));
+  const n = nama => kartu.querySelector(`[data-n="${nama}"]`), rinci = kartu.querySelector(".rinci"), kotak = rinci.querySelector("input");
+  kotak.id = "luas-" + d.rumah;
+  kotak.value = d.luas;
+  rinci.querySelector("label").htmlFor = kotak.id;
+  rinci.querySelector("small").textContent = `m², maksimal ${maks}`;
+  const awal = hitung(dasar);
+  n("cicilan").textContent = rupiah(awal.cicilan) + "/bln";
+  n("depan").textContent = rupiah(awal.depan);
+  n("gaji").textContent = rupiah(awal.gaji) + "/bln";
+  function segarkan() {
+    const paket = kartu.querySelector(".hitung input:checked").value, ada = paket !== "tanpa";
+    kotak.value = kotak.value.replace(/\D/g, "");
+    if (+kotak.value > maks) kotak.value = maks;
+    rinci.hidden = !ada;
+    const kosong = ada && !+kotak.value;
+    if (ada) rinci.querySelector(".contoh").textContent = "Contoh: " + d[paket];
+    const h = hitung({...dasar, luas: +kotak.value, tarif: ada ? d["tarif" + paket[0].toUpperCase() + paket.slice(1)].split(" ").map(Number) : [0, 0]});
+    n("renovasi").textContent = kosong ? "Isi luas dulu" : rupiah(h.renovasi);
+    n("total").textContent = kosong ? "–" : rupiah(h.total);
+    n("depan-renovasi").textContent = kosong ? "–" : rupiah(h.depanRenovasi);
+  }
+  kartu.querySelectorAll("[type=radio]").forEach(r => { r.name = "paket-" + d.rumah; r.onchange = segarkan; });
+  kotak.oninput = segarkan;
+  kartu.querySelectorAll("[data-geser]").forEach(b => b.onclick = () => {
+    kotak.value = Math.max(1, +kotak.value + b.dataset.geser * d.langkah);
+    segarkan();
+  });
+  segarkan();
 });
+/* #rumah bukan jalur, jadi alamat tidak diubah. */
+el("ke-rumah").onclick = e => {
+  e.preventDefault();
+  el("rumah").scrollIntoView({block: "start"});
+  el("rumah").querySelector("h2").focus({preventScroll: true});
+};
+
+/* ---- penggeser sebelum/sesudah: jari dan tetikus lewat kotaknya, papan ketik lewat input range ---- */
+{
+  const kotak = el("geser"), nilai = kotak.querySelector("input");
+  const pasang = () => {
+    kotak.style.setProperty("--x", nilai.value + "%");
+    nilai.setAttribute("aria-valuetext", `${nilai.value}% sebelum, ${100 - nilai.value}% sesudah`);
+  };
+  const ke = e => {
+    const r = kotak.getBoundingClientRect();
+    nilai.value = (e.clientX - r.left) / r.width * 100;
+    pasang();
+  };
+  let awal = null, seret = false;
+  kotak.onpointerdown = e => {
+    if (!e.isPrimary || e.button) return;
+    awal = e; seret = false;
+    kotak.setPointerCapture(e.pointerId);
+  };
+  kotak.onpointermove = e => {
+    if (!awal || e.pointerId !== awal.pointerId) return;
+    const dx = Math.abs(e.clientX - awal.clientX);
+    seret ||= dx > 3 && dx > Math.abs(e.clientY - awal.clientY); // gerak tegak = menggulir halaman
+    if (seret) ke(e);
+  };
+  kotak.onpointerup = e => { if (awal && e.pointerId === awal.pointerId) ke(e); awal = null; };
+  kotak.onpointercancel = () => { awal = null; };
+  nilai.oninput = pasang;
+  pasang();
+}
 </script>
 </body>
 </html>
