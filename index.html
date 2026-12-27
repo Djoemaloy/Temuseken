@@ -242,6 +242,15 @@ textarea{resize:vertical;min-height:176px}
 
     <section class="bagian" id="rumah">
       <h2 tabindex="-1">Pilihan rumah</h2>
+      <form id="saring" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 24px">
+<label style="grid-column:1/-1">Cari<input id="s-cari" type="search" placeholder="mis. Depok, sudut, SHM" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit"></label>
+<label>Lokasi<select id="s-kota" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit"><option value="">Semua</option></select></label>
+<label>Harga maksimal<select id="s-harga" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit"><option value="">Semua</option><optgroup label="Dijual"><option value="jual:500000000">Rp500 juta</option><option value="jual:1000000000">Rp1 miliar</option><option value="jual:2000000000">Rp2 miliar</option><option value="jual:3000000000">Rp3 miliar</option></optgroup><optgroup label="Sewa per bulan"><option value="sewa:1000000">Rp1 juta</option><option value="sewa:2000000">Rp2 juta</option><option value="sewa:5000000">Rp5 juta</option></optgroup></select></label>
+<label>Kamar tidur<select id="s-kt" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit"><option value="0">Berapa pun</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+<label>Kamar mandi<select id="s-km" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit"><option value="0">Berapa pun</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+<button type="reset" style="box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid var(--garis);border-radius:8px;background:transparent;color:inherit">Hapus saringan</button>
+<p id="s-hasil" role="status" style="margin:0;align-self:center"></p>
+</form>
       <div class="daftar">
       <article class="kartu" data-rumah="cisalak" data-harga="250" data-lb="48" data-luas="12" data-langkah="1" data-ppat="1" data-admin="0.5" data-tarif-ringan="1.8 2.8" data-tarif-sedang="3 4.5"
           data-ringan="cat kamar, tambal plafon, ganti keramik rusak." data-sedang="benahi dapur dan kamar mandi, ganti pipa dan titik listrik.">
@@ -635,6 +644,54 @@ el("ke-rumah").onclick = e => {
   nilai.oninput = pasang;
   pasang();
 }
+</script>
+<script>
+/* Cari & saring kartu rumah dan kontrakan. Data dibaca dari teks kartu, jadi kartu baru ikut tersaring. */
+(() => {
+  const kotak = document.getElementById("saring");
+  const kartu = [...document.querySelectorAll("#rumah article, #kontrakan article")];
+  const KOTA = [["Depok", /depok|cisalak|renijaya/i], ["Bekasi", /bekasi|pondok gede|jatiwaringin|cikarang/i],
+    ["Tangerang", /tangerang/i], ["Bogor", /bogor/i], ["Jakarta", /jakarta (selatan|timur|barat|utara|pusat)/i]];
+  const SATUAN = { miliar: 1e9, m: 1e9, juta: 1e6, jt: 1e6, ribu: 1e3, rb: 1e3 };
+  const data = kartu.map(k => {
+    const harga = k.querySelector("h3")?.textContent || "";
+    const lokasi = (k.querySelector(".lokasi") || k.querySelector("b"))?.textContent || "";
+    const m = harga.match(/Rp\s?([\d.,]+)\s?(miliar|juta|ribu|jt|rb|M)\b/i);
+    let n = m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) * SATUAN[m[2].toLowerCase()] : null;
+    const sewa = !!k.closest("#kontrakan") || /per (bulan|tahun)/i.test(harga);
+    if (n && /tahun/i.test(harga)) n /= 12;
+    const jumlah = pola => {
+      const p = [...k.querySelectorAll("p")].find(x => x.textContent.match(pola));
+      return p ? [...p.textContent.matchAll(pola)].reduce((a, c) => a + +c[1], 0) : 0;
+    };
+    return { k, sewa, harga: n, kota: (KOTA.find(([, r]) => r.test(lokasi)) || [""])[0],
+      kt: jumlah(/(\d+)\s*(?:kamar tidur|KT\b)/g), km: jumlah(/(\d+)\s*(?:kamar mandi|KM\b)/g),
+      teks: (harga + " " + lokasi + " " + [...k.querySelectorAll(".ket, p")].map(x => x.textContent).join(" ")).toLowerCase() };
+  });
+  const el = id => document.getElementById(id);
+  [...new Set(data.map(d => d.kota).filter(Boolean))].sort().forEach(x => el("s-kota").add(new Option(x, x)));
+  function saring() {
+    const q = el("s-cari").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const [jenis, maks] = el("s-harga").value.split(":");
+    const kota = el("s-kota").value, kt = +el("s-kt").value, km = +el("s-km").value;
+    let jual = 0, sewa = 0;
+    data.forEach(d => {
+      const cocok = q.every(w => d.teks.includes(w) || d.kota.toLowerCase().includes(w)) &&
+        (!kota || d.kota === kota) && (!jenis || (d.sewa === (jenis === "sewa") && d.harga && d.harga <= +maks)) &&
+        d.kt >= kt && d.km >= km;
+      d.k.style.display = cocok ? "" : "none";
+      if (cocok) d.sewa ? sewa++ : jual++;
+    });
+    const aktif = q.length || kota || jenis || kt || km;
+    el("s-hasil").textContent = !aktif ? "" : jual + sewa
+      ? `${jual} rumah dijual · ${sewa} disewakan` + (sewa && !jual ? " (lihat bagian kontrakan di bawah)" : "")
+      : "Belum ada yang cocok. Coba longgarkan pilihannya.";
+  }
+  kotak.addEventListener("input", saring);
+  kotak.addEventListener("reset", () => setTimeout(saring));
+  kotak.addEventListener("submit", e => { e.preventDefault(); saring(); });
+  kotak.hidden = false;
+})();
 </script>
 </body>
 </html>
