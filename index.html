@@ -14,9 +14,9 @@
 @font-face{font-family:Inter;src:url(fonts/inter-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
   color-scheme:light;
-  --kertas:#FBF4E4; --putih:#FFFDF7; --tinta:#263A2E; --redup:#56604F;
-  --hijau:#1F6B45; --hijau-tua:#154D31; --muda:#E4EDD8; --garis:#E2D8C0; --tepi-isian:#7C8370;
-  --judul:Newsreader,Georgia,serif; --teks:Inter,system-ui,sans-serif;
+  --kertas:#F8FAFC; --putih:#FFFFFF; --tinta:#0F172A; --redup:#475569;
+  --hijau:#1D4ED8; --hijau-tua:#1E40AF; --muda:#EFF6FF; --garis:#CBD5E1; --tepi-isian:#64748B;
+  --judul:Inter,system-ui,sans-serif; --teks:Inter,system-ui,sans-serif;
   --tepi:20px;
 }
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ h1+p{margin-top:12px}
 .geser .tanda{z-index:1;top:12px;bottom:auto;left:12px;background:var(--putih);color:var(--tinta)}
 .garis{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--putih);pointer-events:none}
 .garis svg{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;padding:12px;border-radius:50%;background:var(--putih);
-  box-shadow:0 2px 8px #263a2e55;fill:none;stroke:var(--hijau);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  box-shadow:0 2px 8px #0f172a55;fill:none;stroke:var(--hijau);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .geser input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .geser input:focus-visible+.garis svg{outline:3px solid var(--hijau);outline-offset:3px}
 .maket{margin-top:18px}
@@ -194,6 +194,12 @@ textarea{resize:vertical;min-height:176px}
   #penjual .pembuka{padding-top:32px}
   .utama{max-width:520px}
 }
+.ajak-kuis{max-width:520px;margin-top:14px;padding:16px;background:#FACC15;color:var(--tinta);border-radius:16px}
+.ajak-kuis h2{font-size:24px;line-height:29px;letter-spacing:-.025em}
+.ajak-kuis p{margin:6px 0 14px;font-size:16px;line-height:23px}
+.ajak-kuis a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px;border-radius:10px;background:var(--tinta);color:var(--putih);font-weight:600;font-size:17px;line-height:24px;text-decoration:none}
+.ajak-kuis a:hover,.ajak-kuis a:active{background:var(--hijau-tua);color:var(--putih)}
+.ajak-kuis small{display:block;margin-top:9px;text-align:center;font-size:14px;line-height:20px}
 </style>
 <noscript><style>
   #penjual:target{display:block!important}
@@ -210,7 +216,7 @@ textarea{resize:vertical;min-height:176px}
       <div class="sapa">
         <h1 tabindex="-1">Cari rumah, ketemunya iklan itu lagi itu lagi?</h1>
         <p>Saya bantu cari rumah seken di Jakarta dan sekitarnya yang jarang diiklankan.</p>
-        <a class="utama ke-kuis" href="kuis.html">Ngontrak dulu atau KPR? Cek gratis</a>
+        <section class="ajak-kuis"><h2>KPR atau ngontrak dulu?</h2><p>Mana yang lebih muat di gajimu? Cek sebentar sebelum keburu nyicil.</p><a href="kuis.html">Coba kuisnya, gratis →</a><small>8 pertanyaan · Jawaban tidak disimpan</small></section>
       </div>
       <figure class="maket">
         <div class="geser" id="geser">

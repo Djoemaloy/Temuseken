@@ -14,9 +14,9 @@
 @font-face{font-family:Inter;src:url(fonts/inter-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
   color-scheme:light;
-  --kertas:#FBF4E4; --putih:#FFFDF7; --tinta:#263A2E; --redup:#56604F;
-  --hijau:#1F6B45; --hijau-tua:#154D31; --muda:#E4EDD8; --garis:#E2D8C0; --tepi-isian:#7C8370;
-  --judul:Newsreader,Georgia,serif; --teks:Inter,system-ui,sans-serif;
+  --kertas:#F8FAFC; --putih:#FFFFFF; --tinta:#0F172A; --redup:#475569;
+  --hijau:#1D4ED8; --hijau-tua:#1E40AF; --muda:#EFF6FF; --garis:#CBD5E1; --tepi-isian:#64748B;
+  --judul:Inter,system-ui,sans-serif; --teks:Inter,system-ui,sans-serif;
   --tepi:20px;
 }
 *{box-sizing:border-box}
@@ -239,7 +239,7 @@ kosongkan();
 function layarDepan() {
   layar.innerHTML = `<h1 tabindex="-1">Ngontrak dulu atau KPR sekarang?</h1>
     <p class="sub">Jawab 8 pertanyaan soal uang bulanan. Nanti kelihatan mana yang muat di kantongmu.</p>
-    <button class="utama" id="mulai">Mulai, gratis</button>
+    <button class="utama" id="mulai" style="background:#FACC15;color:#0F172A">Mulai kuis, gratis</button>
     <p class="ket jarak">Dihitung di perangkatmu. Jawabanmu nggak dikirim dan nggak disimpan.</p>
     <p class="ket jarak">Ini simulasi, bukan nasihat keuangan atau persetujuan KPR.</p>`;
   $("#mulai").onclick = () => pergi(1);
