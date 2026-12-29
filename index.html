@@ -277,6 +277,23 @@ textarea{resize:vertical;min-height:176px}
   .kuis-ajak{padding:40px 0}
   .jual-ajak{padding:48px 0}
 }
+/* Pilihan daerah tetap terlihat saat layar menyempit. */
+.chip .deret[data-untuk=s-kota]{flex-wrap:wrap}
+@media(max-width:599px){
+ .chip [data-untuk=s-kota] button{flex:1 1 28%;padding:0 3px;white-space:normal}
+ .chip [data-untuk=s-kota] button:nth-child(n+4){flex-basis:42%}
+ .chip [data-untuk=s-kota] button[aria-pressed=true]::before{content:none}
+ .chip [data-untuk=s-kota] button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+}
+article .sumber,article .cicil,article .cicil span,article .fakta,article .rinci-rumah>summary,
+details[data-kpr] label,article [data-hasil],article [data-hasil]+div{font-size:16px!important;line-height:24px!important}
+.cicil .syarat{display:block}
+[data-hasil]>div{flex-wrap:wrap;row-gap:0!important}
+[data-hasil]>div>span:first-child{flex:1 1 8em}
+[data-hasil]>div>span:last-child{margin-left:auto}
+article .isi>.penerima{color:var(--redup);text-align:center;font-size:16px;padding-top:8px;margin:0 0 4px}
+article .isi>.penerima+a.kirim-wa[href]{margin-top:0}
+article .isi>:not(.rinci-rumah)+.penerima{margin-top:auto}
 </style>
 <noscript><style>
   #penjual:target{display:block!important}
@@ -434,9 +451,9 @@ textarea{resize:vertical;min-height:176px}
       <details data-cek><summary>Sebelum survei: cek banjir dan keamanan</summary><div class="dalam"><ul><li>Cek peta bahaya banjir di <a href="https://inarisk.bnpb.go.id/webgis" rel="noopener" target="_blank">InaRISK BNPB</a>.</li><li>Tanya warga sekitar: pernah banjir, setinggi apa, kapan terakhir?</li><li>Lihat bekas air di tembok dan kondisi selokan.</li><li>Tanya RT atau satpam: ada portal atau ronda, pernah ada pencurian motor?</li><li>Datang sekali lagi malam hari: penerangan jalan dan suasananya.</li></ul></div></details>
       <details><summary>Dari mana angkanya?</summary><div class="dalam"><ul>
         <li><b>Harga:</b> pakai harga iklan, belum dinego.</li>
-        <li><b>Uang di depan:</b> DP, pajak pembeli (BPHTB), jasa PPAT, balik nama, cek sertifikat, dan biaya bank. Renovasi dianggap dibayar tunai.</li>
+        <li><b>Dana awal:</b> uang muka (DP), pajak pembeli (BPHTB), biaya akta tanah (PPAT), balik nama, cek sertifikat, dan biaya bank. Renovasi dianggap dibayar tunai.</li>
         <li><b>Total kalau tunai:</b> harga, biaya beli, dan renovasi. Tanpa bunga dan biaya bank.</li>
-        <li><b>Cicilan:</b> angka awal memakai DP 20%, 15 tahun, bunga 11% yang dianggap tetap. Bisa diubah di tiap rumah. Bunga dari bank bisa berbeda dan berubah.</li>
+        <li><b>Cicilan:</b> angka awal memakai uang muka (DP) 20%, 15 tahun, bunga 11% yang dianggap tetap. Bisa diubah di tiap rumah. Bunga dari bank bisa berbeda dan berubah.</li>
         <li><b>Penghasilan minimum:</b> cicilan paling banyak 30% penghasilan, tanpa utang lain. Bukan jaminan KPR disetujui.</li>
         <li><b>Renovasi per m²:</b> Ringan Rp1,8–2,8 juta. Sedang Rp3–4,2 juta di Jatiwaringin, Rp3–4,5 juta di Depok. Acuannya tarif jasa renovasi 2026, bukan hasil survei rumah ini. Luas awal di kalkulator hanya contoh.</li>
         <li><b>Belum termasuk:</b> asuransi, pengikatan agunan, perabot, perkuatan struktur, dan biaya tak terduga. Di gang sempit, ongkos angkut bahan bisa bertambah.</li>
@@ -796,7 +813,7 @@ document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
       isi.forEach((x, i) => {
         const li = buat("li"); li.dataset.jenis = jenis[i];
         li.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${GAMBAR[jenis[i]]}"/></svg>`;
-        li.append(" " + x.replace(/kamar tidur/i, "KT").replace(/kamar mandi/i, "KM") + " ");
+        li.append(" " + x.replace(/KT$/i, "kamar tidur").replace(/KM$/i, "kamar mandi") + " ");
         ul.append(li);
       });
     });
@@ -851,7 +868,7 @@ document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
 
     if (kpr) {
       const c = buat("div", "cicil"), hasil = kpr.querySelector("[data-hasil]");
-      c.innerHTML = 'Cicilan <strong>±<span data-n="cicilan" style="all:unset"></span></strong><span class="asumsi"></span><span class="pilihan" hidden>Uang di depan <strong data-n="depan"></strong> · Penghasilan minimum <strong data-n="gaji"></strong></span>';
+      c.innerHTML = 'Contoh cicilan <strong>±<span data-n="cicilan" style="all:unset"></span></strong><span class="asumsi"></span><span class="pilihan" hidden>Total dana awal termasuk pajak dan biaya: <strong data-n="depan"></strong> · Penghasilan minimum <strong data-n="gaji"></strong></span>';
       c.hidden = true;
       /* Ringkasan menyalin hasil simulasi, jadi angkanya selalu pilihan terakhir. */
       new MutationObserver(() => {
@@ -861,9 +878,9 @@ document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
         if (!cicilan) return;
         const isiN = (n, t) => { c.querySelector(`[data-n=${n}]`).textContent = t; };
         isiN("cicilan", cicilan[1] + "/bln");
-        isiN("depan", baris["Uang disiapkan di depan"]);
+        isiN("depan", baris["Total dana awal termasuk pajak dan biaya"]);
         isiN("gaji", baris["Penghasilan minimum per bulan"] + "/bln");
-        c.querySelector(".asumsi").textContent = `DP ${v("dp")}%, ${v("th")} tahun, bunga ${v("bunga")}%`;
+        c.querySelector(".asumsi").textContent = `Uang muka (DP) ${v("dp")}%, ${v("th")} tahun, bunga ${v("bunga")}%`;
       }).observe(hasil, { childList: true });
       kpr.addEventListener("change", () => { c.querySelector(".pilihan").hidden = false; });
       const lama = k.querySelector("dl.angka:has([data-n=cicilan])"); // angka tetap yang lama diganti ringkasan ini
@@ -892,9 +909,23 @@ document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
     isi.append(...catatan);
 
     wa.className = "kirim-wa";
-    wa.textContent = "Chat WhatsApp Temuseken";
+    const tanpaSurat = !sewa && !ul.querySelector('[data-jenis=surat]') &&
+      !/\b(SHM|SHGB|HGB|AJB|PPJB|Girik|Sertifikat Hak (Milik|Guna Bangunan))\b/i.test(isi.textContent);
+    if (kpr) {
+      kpr.querySelector('summary').textContent = 'Hitung cicilan rumah';
+      const pesan = tanpaSurat ? 'Jenis surat belum tercantum. Tanyakan dulu apakah rumah bisa dibeli dengan kredit.' : 'Bank yang menentukan persetujuan kredit.';
+      isi.querySelector('.cicil').append(buat('span', 'syarat', pesan));
+      if (tanpaSurat && lain[0] === 'Luas, kamar, dan surat belum dicantumkan.') isi.querySelector('.nama-rumah').textContent = 'Luas dan jumlah kamar belum tercantum.';
+    }
     const perihal = (new URL(wa.href).searchParams.get("text") || "").split("tertarik ")[1];
-    if (perihal) wa.setAttribute("aria-label", "Chat WhatsApp Temuseken tentang " + perihal.trim());
+    if (perihal && !portal) {
+      const topik = !gambar && tanpaSurat ? 'foto dan surat' : !gambar ? 'foto' : tanpaSurat ? 'surat' : 'ketersediaan';
+      wa.textContent = 'Tanya ' + topik + ' via WhatsApp';
+      wa.setAttribute('aria-label', wa.textContent + ' ke Temuseken tentang ' + perihal.trim());
+      const link = new URL(wa.href);
+      link.searchParams.set('text', link.searchParams.get('text') + '. Boleh saya tanya ' + topik + (topik === 'ketersediaan' ? 'nya' : '') + '?');
+      wa.href = link.href;
+    }
 
     [kpr, ...k.querySelectorAll("p[data-akses], p[data-banjir], .renov")].forEach(x => x && dalam.append(x));
     /* Isi yang tidak dikenali tetap ditampilkan, supaya perubahan skrip penyisip tidak menghilangkan data. */
@@ -904,11 +935,12 @@ document.querySelectorAll(".kartu[data-harga]").forEach(kartu => {
     });
     if (portal) { portal.className = "ke-sumber"; isi.append(portal); }
     if (dalam.children.length) {
-      const ada = [kpr && "simulasi KPR", dalam.querySelector(".renov") && "renovasi", dalam.querySelector("[data-akses]") && "akses"].filter(Boolean).join(", ");
+      const ada = [kpr && "hitung cicilan rumah", dalam.querySelector(".renov") && "renovasi", dalam.querySelector("[data-akses]") && "akses"].filter(Boolean).join(", ");
       lipat.append(buat("summary", "", ada[0].toUpperCase() + ada.slice(1)), dalam);
       if (kpr) lipat.addEventListener("toggle", () => { if (lipat.open) kpr.open = true; });
       isi.append(lipat);
     }
+    if (perihal && !portal) isi.append(buat('div', 'penerima', 'Pesan ke Temuseken'));
     isi.append(wa); // selalu paling bawah, jadi sejajar antar kartu
   }
   data.forEach(rapikan);
@@ -1007,7 +1039,7 @@ document.querySelectorAll("details[data-kpr]").forEach(k => {
     const pinjam = H * (1 - dp), cicil = pinjam * b / (1 - (1 + b) ** -n);
     const bphtb = Math.max(0, 0.05 * (H - 80)), notaris = H * k.dataset.ppat / 100 + H * 0.001 + 0.1, bank = pinjam * 0.01 + (+k.dataset.admin || pinjam * 0.001) + 1.5;
     k.querySelector("[data-hasil]").innerHTML = `<div style="font-size:20px"><b>Cicilan ±${rp(cicil)}/bulan</b></div>` + [["Harga rumah", H], ["Uang muka", H * dp], ["Pinjaman bank", pinjam],
-      ["Pajak pembeli (BPHTB)", bphtb], ["PPAT, balik nama, cek sertifikat", notaris], ["Biaya bank", bank], ["<b>Uang disiapkan di depan</b>", H * dp + bphtb + notaris + bank],
+      ["Pajak pembeli (BPHTB)", bphtb], ["Biaya akta tanah (PPAT), balik nama dan cek sertifikat", notaris], ["Biaya bank", bank], ["<b>Total dana awal termasuk pajak dan biaya</b>", H * dp + bphtb + notaris + bank],
       ["Total cicilan sampai lunas", cicil * n], ["Penghasilan minimum per bulan", cicil / 0.3]].map(([t, x]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span>${t}</span><span style="white-space:nowrap">${rp(x)}</span></div>`).join("");
   };
   k.addEventListener("change", hit); hit();
